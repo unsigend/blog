@@ -24,12 +24,12 @@ export const WebsiteLinks = [
         url: "",
     },
     {
-        name: "Blog",
-        url: "blog",
+        name: "Projects",
+        url: "projects",
     },
     {
-        name: "Paper",
-        url: "paper",
+        name: "Blog",
+        url: "blog",
     },
     {
         name: "About",

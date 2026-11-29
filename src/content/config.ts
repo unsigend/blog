@@ -9,7 +9,7 @@ const blog = defineCollection({
         updatedDate: z.coerce.date().optional(),
         coverImageCredit: z.string().optional(),
         coverImage: z.string().optional(),
-        category: z.enum(["algorithm", "low-level-system", "software-design"]),
+        category: z.enum(["low-level-system", "software-design", "algorithm"]),
     }),
 });
 

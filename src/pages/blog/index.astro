@@ -10,18 +10,18 @@ const postsByCategory = {
 	'low-level-system': allPosts.filter(post => post.data.category === 'low-level-system').sort(
 		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 	),
-	'algorithm': allPosts.filter(post => post.data.category === 'algorithm').sort(
+	'software-design': allPosts.filter(post => post.data.category === 'software-design').sort(
 		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 	),
-	'software-design': allPosts.filter(post => post.data.category === 'software-design').sort(
+	'algorithm': allPosts.filter(post => post.data.category === 'algorithm').sort(
 		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 	),
 }
 
 const categoryNames = {
+	'low-level-system': 'Low-Level Systems',
+	'software-design': 'Software Design',
 	'algorithm': 'Algorithm',
-	'low-level-system': 'Low Level System',
-	'software-design': 'Software Design'
 }
 ---
 
@@ -32,9 +32,7 @@ const categoryNames = {
 	<main class="app-container pt-36">
 		<h1 class="text-6xl pb-8 font-bold">Blog</h1>
 		<p class="md:w-2/3 text-lg leading-[2rem]">
-			Welcome to my blog! Here you'll find a collection of my thoughts and
-			experiences. I hope you enjoy reading them as much as I enjoy writing
-			them.
+			Writing on full-stack development, low-level systems, and software design.
 		</p>
 	</main>
 

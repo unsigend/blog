@@ -5,10 +5,10 @@ export async function GET(context) {
     const blog = await getCollection("blog");
     return rss({
         // `<title>` field in output xml
-        title: "My Blog",
+        title: "Yixiang Qiu",
         // `<description>` field in output xml
         description:
-            "A personal blog about technology, thoughts, and experiences",
+            "Writing on low-level systems, software design, and algorithms by Yixiang Qiu.",
         // Pull in your project "site" from the endpoint context
         // https://docs.astro.build/en/reference/api-reference/#site
         site: context.site,

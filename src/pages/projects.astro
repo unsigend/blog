@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { Icon } from 'astro-icon/components'
+import { featuredProjects, systemsProjects } from '../data/projects'
+---
+
+<BaseLayout
+    title="Projects | Yixiang Qiu"
+    description="Projects by Yixiang Qiu — full-stack applications and systems software."
+>
+    <main class="app-container pt-36">
+        <h1 class="text-6xl pb-4 font-bold">Projects</h1>
+        <p class="text-lg opacity-70 max-w-2xl">
+            A selection of projects spanning full-stack applications and systems software.
+        </p>
+    </main>
+
+    <!-- Applications -->
+    <section class="app-container py-16">
+        <h2 class="text-2xl font-semibold mb-8 pb-4 border-b border-foreground/20 dark:border-foreground-dark/20">
+            Applications
+        </h2>
+        <div class="grid md:grid-cols-2 gap-6">
+            {
+                featuredProjects.map((project) => (
+                    <div class="rounded-xl overflow-hidden flex flex-col">
+                        <!-- Cover -->
+                        {project.image ? (
+                            <div class="h-52 bg-neutral-900">
+                                <img
+                                    src={project.image}
+                                    alt={project.name}
+                                    class="w-full h-full object-cover object-top"
+                                    loading="lazy"
+                                />
+                            </div>
+                        ) : (
+                            <div class="h-52 bg-neutral-900 flex items-center justify-center">
+                                <span class="font-mono text-3xl uppercase tracking-widest text-neutral-400">
+                                    {project.name}
+                                </span>
+                            </div>
+                        )}
+
+                        <!-- Content -->
+                        <div class="p-6 flex flex-col gap-4 flex-1">
+                            <h3 class="text-2xl font-semibold">{project.name}</h3>
+                            <p class="text-base opacity-75 leading-relaxed">{project.summary}</p>
+                            <div class="flex flex-wrap gap-2">
+                                {project.tech.map((t) => (
+                                    <span class="text-xs px-2 py-1 border border-foreground/20 dark:border-foreground-dark/20 rounded-md opacity-70">
+                                        {t}
+                                    </span>
+                                ))}
+                            </div>
+                            {(project.github && project.github.length > 0) || project.live ? (
+                                <div class="flex flex-wrap gap-4 mt-auto pt-2">
+                                    {project.github && project.github.length === 1 && (
+                                        <a href={project.github[0]} target="_blank" rel="noopener noreferrer"
+                                            class="flex items-center gap-1.5 text-sm hover:opacity-70 transition-opacity">
+                                            <Icon name="mdi:github" size={16} />GitHub
+                                        </a>
+                                    )}
+                                    {project.github && project.github.length > 1 && (
+                                        <>
+                                            <a href={project.github[0]} target="_blank" rel="noopener noreferrer"
+                                                class="flex items-center gap-1.5 text-sm hover:opacity-70 transition-opacity">
+                                                <Icon name="mdi:github" size={16} />Client
+                                            </a>
+                                            <a href={project.github[1]} target="_blank" rel="noopener noreferrer"
+                                                class="flex items-center gap-1.5 text-sm hover:opacity-70 transition-opacity">
+                                                <Icon name="mdi:github" size={16} />Server
+                                            </a>
+                                        </>
+                                    )}
+                                    {project.live && (
+                                        <a href={project.live} target="_blank" rel="noopener noreferrer"
+                                            class="flex items-center gap-1.5 text-sm hover:opacity-70 transition-opacity">
+                                            <Icon name="mdi:open-in-new" size={16} />Live
+                                        </a>
+                                    )}
+                                </div>
+                            ) : null}
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </section>
+
+    <!-- Systems & Libraries -->
+    <section class="app-container pb-24">
+        <h2 class="text-2xl font-semibold mb-8 pb-4 border-b border-foreground/20 dark:border-foreground-dark/20">
+            Systems &amp; Libraries
+        </h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {
+                systemsProjects.map((project) => (
+                    <div class="border border-foreground/15 dark:border-foreground-dark/15 rounded-xl overflow-hidden flex flex-col">
+                        <!-- Cover -->
+                        {project.image ? (
+                            <div class={`h-36 p-2.5 flex items-center justify-center ${project.imageStyle === 'contain' ? 'bg-white' : 'bg-neutral-900'}`}>
+                                <img
+                                    src={project.image}
+                                    alt={project.name}
+                                    class={`w-full h-full rounded-md ${project.imageStyle === 'contain' ? 'object-contain' : 'object-cover object-center'}`}
+                                    loading="lazy"
+                                />
+                            </div>
+                        ) : (
+                            <div class="h-36 bg-neutral-900 flex items-center justify-center">
+                                <span class="font-mono text-2xl uppercase tracking-widest text-neutral-400">
+                                    {project.name}
+                                </span>
+                            </div>
+                        )}
+
+                        <!-- Content -->
+                        <div class="p-5 flex flex-col gap-3 flex-1">
+                            <h3 class="text-xl font-semibold">{project.name}</h3>
+                            <p class="text-sm opacity-70 leading-relaxed">{project.summary}</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                {project.tech.map((t) => (
+                                    <span class="text-xs px-2 py-0.5 border border-foreground/20 dark:border-foreground-dark/20 rounded opacity-60">
+                                        {t}
+                                    </span>
+                                ))}
+                            </div>
+                            {project.github && (
+                                <div class="mt-auto pt-1">
+                                    <a
+                                        href={project.github[0]}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="flex items-center gap-1.5 text-sm hover:opacity-70 transition-opacity w-fit"
+                                    >
+                                        <Icon name="mdi:github" size={16} />
+                                        GitHub
+                                    </a>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </section>
+</BaseLayout>
