@@ -1,23 +1,58 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Icon } from "astro-icon/components";
 ---
 
-<BaseLayout>
+<BaseLayout
+	title="About | Yixiang Qiu"
+	description="About Yixiang Qiu — Application Development student at Red River College Polytechnic in Winnipeg, graduating May 2027."
+>
 	<main class="app-container pt-36">
-		<h1 class="text-6xl pb-2 font-bold">About Me</h1>
+		<h1 class="text-6xl pb-2 font-bold">About</h1>
 	</main>
 	<section class="app-container py-12 mb-8">
 		<div
 			class="prose prose-neutral prose-lg md:prose-xl dark:prose-invert prose-img:rounded-xl prose-figure:text-center prose-img:mx-auto"
 		>
+			<p>I'm Yixiang Qiu, a software developer based in Winnipeg.</p>
 			<p>
-				Hello! I'm Yixiang, a passionate writer and technology enthusiast who loves sharing knowledge and experiences through this blog. 
+				At the application level, I build full-stack web applications
+				with React, Node.js, Express, Go, and PostgreSQL. I approach
+				software with an emphasis on correctness and maintainability —
+				writing code that is reasoned about, well-tested, and built to
+				last beyond the initial implementation.
 			</p>
 			<p>
-				Through this platform, I aim to share insights about technology, personal experiences, and thoughts on various topics 
-				that interest me. Whether you're here to learn something new or just to explore different perspectives, I hope you find 
-				value in the content I share.
+				At the systems layer, I study how foundational components are
+				designed and implemented. Memory management, process scheduling,
+				ISA, thread pool, and the internal mechanics of tools like
+				databases engine and git internals — these are areas I explore
+				out of genuine curiosity, not just necessity. Rather than
+				treating the stack as a black box, I find that understanding
+				what happens underneath consistently makes me a sharper
+				developer at every layer above it. The blog is a direct
+				reflection of that interest.
 			</p>
+			<p>
+				Outside of software, I enjoy traveling, hiking, and spend a good
+				amount of time in open-world survival games. There's a common
+				thread: a large system to explore, no single right answer, and
+				the satisfaction of slowly figuring things out.
+			</p>
+		</div>
+		<div class="flex flex-wrap gap-4 mt-12">
+			<a class="btn-secondary" href="/projects">
+				View Projects
+				<Icon size={20} name="mdi:arrow-right" />
+			</a>
+			<a class="btn-secondary" href="/blog">
+				Read the Blog
+				<Icon size={20} name="mdi:arrow-right" />
+			</a>
+			<a class="btn-primary" href="mailto:qyixiang@rrc.ca">
+				qyixiang@rrc.ca
+				<Icon size={20} name="mdi:email-outline" />
+			</a>
 		</div>
 	</section>
 </BaseLayout>

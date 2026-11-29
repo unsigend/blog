@@ -10,22 +10,39 @@ const posts = (await getCollection('blog'))
 	.slice(0, 4)
 ---
 
-<BaseLayout>
+<BaseLayout
+	title="Yixiang Qiu | Software Developer"
+	description="Yixiang Qiu — software developer student based in Winnipeg. I write about low-level systems, software design, and full-stack development."
+>
 	<main
-		class="app-container flex flex-col gap-12 justify-center py-36 md:py-48 pt-44 md:pt-56 relative"
+		class="app-container flex flex-col gap-8 justify-center py-36 md:py-48 pt-44 md:pt-56 relative"
 	>
 		<div>
-			<p class="block text-3xl opacity-70 mt-9 mb-4">Welcome to</p>
-			<h1 class="text-8xl font-bold leading-none">My Blog</h1>
+			<p class="block text-2xl opacity-60 mb-3">Hi, I'm</p>
+			<h1 class="text-7xl md:text-8xl font-bold leading-none">Yixiang Qiu</h1>
 		</div>
 		<p class="text-2xl max-w-2xl font-light leading-normal">
-			Welcome to my personal blog where I share thoughts, experiences, and insights.
+			Software developer based in Winnipeg — building full-stack web applications with a foundation in low-level systems.
 		</p>
-		<div class="flex flex-wrap gap-8">
+		<div class="flex flex-wrap gap-4">
+			<a class="btn-primary" href="/projects">
+				Projects
+				<Icon size={20} name="mdi:folder-outline" />
+			</a>
+			<a class="btn-secondary" href="/blog">
+				Blog
+				<Icon size={20} name="mdi:arrow-right" />
+			</a>
+			<a class="btn-secondary" href="mailto:qyixiang@rrc.ca">
+				Email
+				<Icon size={20} name="mdi:email-outline" />
+			</a>
+		</div>
+		<div class="flex flex-wrap gap-6">
 			{
 				SocialLinks.map((link) => (
 					<a
-						class="text-xl text-foreground dark:text-foreground-dark hover:opacity-70 transition-opacity duration-200"
+						class="text-lg text-foreground dark:text-foreground-dark hover:opacity-70 transition-opacity duration-200"
 						href={link.url}
 						target="_blank"
 					>
@@ -51,31 +68,26 @@ const posts = (await getCollection('blog'))
 	<!-- Recent Posts Section -->
 	<section class="app-container py-42 grid lg:grid-cols-2 gap-28 lg:gap-10">
 		<div class="space-y-6">
-			<h2 class="section-title">About Me</h2>
+			<h2 class="section-title">About</h2>
 			<p class="text-lg max-w-xl pb-4">
-				Learn more about me, my background, and what drives my passion for writing and sharing knowledge.
+				My work spans full-stack development and low-level systems. I write about what I learn and what I find worth understanding in depth.
 			</p>
 			<a class="btn-secondary" href={`${SITE_BASE}/about`}
-				>Go to About
+				>Read More
 				<Icon size={20} name="mdi:arrow-right" />
 			</a>
 		</div>
 		<div class="space-y-6">
 			<h2 class="section-title">Get in touch</h2>
 			<p class="text-lg max-w-xl">
-				Feel free to reach out for collaborations, questions, or just to say hello.
+				Open to questions, collaborations, or just a conversation.
 			</p>
 			<div class="flex flex-wrap mt-auto space-x-4">
 				<a
 					class="btn-primary"
-					href="mailto:your.email@example.com"
-					target="_blank"
-					>Get in touch
-					<Icon height={20} name="mdi:email" />
-				</a>
-				<a class="btn-secondary" href="/about" target="_blank"
-					>Learn More
-					<Icon height={20} name="mdi:arrow-right" />
+					href="mailto:qyixiang@rrc.ca"
+					>Email me
+					<Icon height={20} name="mdi:email-outline" />
 				</a>
 			</div>
 		</div>
