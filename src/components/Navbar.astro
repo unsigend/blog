@@ -80,7 +80,7 @@ import { WebsiteLinks } from '../consts'
 
 <script is:inline>
 	function updateFavicon(isDark) {
-		const favicon = document.querySelector('link[rel="icon"]')
+		const favicon = document.querySelector('#favicon-svg')
 		if (favicon) {
 			favicon.href = isDark ? '/favicon-dark.svg' : '/favicon.svg'
 		}

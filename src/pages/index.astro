@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import { SITE_BASE, SocialLinks } from '../consts'
 import { Icon } from 'astro-icon/components'
 import BlogCard from '../components/BlogCard.astro'
+import HomeProjectCard from '../components/HomeProjectCard.astro'
+import { homeFeaturedProjects } from '../data/projects'
 import { getCollection } from 'astro:content'
 
 const posts = (await getCollection('blog'))
@@ -52,6 +54,53 @@ const posts = (await getCollection('blog'))
 			}
 		</div>
 	</main>
+
+	<section class="app-container pb-24">
+		<div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between pb-10">
+			<div class="space-y-3 max-w-2xl">
+				<h2 class="section-title">Featured Projects</h2>
+				<p class="text-lg opacity-75 leading-relaxed">
+					A few projects that best represent the mix of application development and low-level systems work I enjoy most.
+				</p>
+			</div>
+			<a class="btn-secondary w-fit" href="/projects">
+				All Projects
+				<Icon size={20} name="mdi:arrow-right" />
+			</a>
+		</div>
+		<div class="grid lg:grid-cols-3 gap-6">
+			{homeFeaturedProjects.map((project) => <HomeProjectCard project={project} />)}
+		</div>
+	</section>
+
+	<section class="app-container pb-24">
+		<div class="space-y-3 max-w-2xl pb-10">
+			<h2 class="section-title">What I Work On</h2>
+			<p class="text-lg opacity-75 leading-relaxed">
+				I like building software from both ends: practical products people can use, and lower-level systems that deepen how I think about software.
+			</p>
+		</div>
+		<div class="grid md:grid-cols-3 gap-4">
+			<div class="border border-foreground/15 dark:border-foreground-dark/15 rounded-xl p-6 space-y-3">
+				<h3 class="text-xl font-semibold">Full-Stack Applications</h3>
+				<p class="opacity-70 leading-relaxed">
+					Web applications with thoughtful product design, clean architecture, and reliable backend systems.
+				</p>
+			</div>
+			<div class="border border-foreground/15 dark:border-foreground-dark/15 rounded-xl p-6 space-y-3">
+				<h3 class="text-xl font-semibold">Low-Level Systems</h3>
+				<p class="opacity-70 leading-relaxed">
+					Projects in C, operating systems, and tooling that strengthen my understanding of how software works under the hood.
+				</p>
+			</div>
+			<div class="border border-foreground/15 dark:border-foreground-dark/15 rounded-xl p-6 space-y-3">
+				<h3 class="text-xl font-semibold">Technical Writing</h3>
+				<p class="opacity-70 leading-relaxed">
+					Notes and articles that turn deep topics into clear explanations, especially around systems and software design.
+				</p>
+			</div>
+		</div>
+	</section>
 
 	<!-- Recent Posts Section -->
 	<section class="app-container">

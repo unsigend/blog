@@ -8,6 +8,8 @@ export interface Project {
     live?: string
     image?: string
     imageStyle?: 'cover' | 'contain'
+    imageContainerClass?: string
+    imageClass?: string
 }
 
 export const featuredProjects: Project[] = [
@@ -24,7 +26,8 @@ export const featuredProjects: Project[] = [
         ],
         live: 'https://progresstracker-app.vercel.app',
         image: '/projects/progress-tracker.png',
-        imageStyle: 'cover',
+        imageStyle: 'contain',
+        imageContainerClass: 'h-52 md:h-56',
     },
 ]
 
@@ -83,6 +86,7 @@ export const systemsProjects: Project[] = [
         github: ['https://github.com/unsigend/collection'],
         image: '/projects/collection.png',
         imageStyle: 'cover',
+        imageContainerClass: 'h-40',
     },
     {
         name: 'util',
@@ -95,4 +99,10 @@ export const systemsProjects: Project[] = [
         image: '/projects/util.png',
         imageStyle: 'contain',
     },
+]
+
+export const homeFeaturedProjects: Project[] = [
+    featuredProjects[0],
+    systemsProjects.find((project) => project.name === 'qgit')!,
+    systemsProjects.find((project) => project.name === 'qunix')!,
 ]

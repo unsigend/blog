@@ -26,11 +26,25 @@ import { featuredProjects, systemsProjects } from '../data/projects'
                     <div class="rounded-xl overflow-hidden flex flex-col">
                         <!-- Cover -->
                         {project.image ? (
-                            <div class="h-52 bg-neutral-900">
+                            <div
+                                class:list={[
+                                    'h-52 p-2 flex items-center justify-center',
+                                    (project.imageStyle ?? 'contain') === 'contain'
+                                        ? 'bg-white'
+                                        : 'bg-neutral-900',
+                                    project.imageContainerClass,
+                                ]}
+                            >
                                 <img
                                     src={project.image}
                                     alt={project.name}
-                                    class="w-full h-full object-cover object-top"
+                                    class:list={[
+                                        'w-full h-full rounded-md',
+                                        (project.imageStyle ?? 'contain') === 'contain'
+                                            ? 'object-contain object-top'
+                                            : 'object-cover object-top',
+                                        project.imageClass,
+                                    ]}
                                     loading="lazy"
                                 />
                             </div>
@@ -99,11 +113,23 @@ import { featuredProjects, systemsProjects } from '../data/projects'
                     <div class="border border-foreground/15 dark:border-foreground-dark/15 rounded-xl overflow-hidden flex flex-col">
                         <!-- Cover -->
                         {project.image ? (
-                            <div class={`h-36 p-2.5 flex items-center justify-center ${project.imageStyle === 'contain' ? 'bg-white' : 'bg-neutral-900'}`}>
+                            <div
+                                class:list={[
+                                    'h-36 p-2.5 flex items-center justify-center',
+                                    project.imageStyle === 'contain' ? 'bg-white' : 'bg-neutral-900',
+                                    project.imageContainerClass,
+                                ]}
+                            >
                                 <img
                                     src={project.image}
                                     alt={project.name}
-                                    class={`w-full h-full rounded-md ${project.imageStyle === 'contain' ? 'object-contain' : 'object-cover object-center'}`}
+                                    class:list={[
+                                        'w-full h-full rounded-md',
+                                        project.imageStyle === 'contain'
+                                            ? 'object-contain'
+                                            : 'object-cover object-center',
+                                        project.imageClass,
+                                    ]}
                                     loading="lazy"
                                 />
                             </div>

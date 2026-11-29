@@ -1,5 +1,14 @@
 ---
-import { SITE_BASE } from '@/consts'
+import {
+	SITE_BASE,
+	SITE_DESCRIPTION,
+	SITE_KEYWORDS,
+	SITE_NAME,
+	SITE_OG_IMAGE,
+	SITE_URL,
+	PERSON_ALTERNATE_NAMES,
+	SocialLinks,
+} from '@/consts'
 import '../styles/global.css'
 import 'katex/dist/katex.min.css'
 
@@ -9,9 +18,53 @@ interface Props {
 	image?: string
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+const siteURL = Astro.site ?? new URL(SITE_URL)
+const canonicalURL = new URL(Astro.url.pathname, siteURL)
 
-const { title, description, image = `${SITE_BASE}/profile.png` } = Astro.props
+const { title, description, image = SITE_OG_IMAGE } = Astro.props
+const socialImageURL = new URL(image, siteURL)
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Person',
+			'@id': new URL('#person', siteURL).href,
+			name: SITE_NAME,
+			alternateName: PERSON_ALTERNATE_NAMES,
+			url: siteURL.href,
+			description: SITE_DESCRIPTION,
+			jobTitle: 'Software Developer',
+			image: new URL(SITE_OG_IMAGE, siteURL).href,
+			sameAs: SocialLinks.map((link) => link.url),
+			knowsAbout: [
+				'Low-level systems',
+				'Software design',
+				'Full-stack development',
+				'Systems programming',
+			],
+		},
+		{
+			'@type': 'WebSite',
+			'@id': new URL('#website', siteURL).href,
+			url: siteURL.href,
+			name: SITE_NAME,
+			alternateName: PERSON_ALTERNATE_NAMES,
+			description: SITE_DESCRIPTION,
+			inLanguage: 'en-CA',
+			publisher: { '@id': new URL('#person', siteURL).href },
+		},
+		{
+			'@type': 'WebPage',
+			'@id': `${canonicalURL.href}#webpage`,
+			url: canonicalURL.href,
+			name: title,
+			description,
+			isPartOf: { '@id': new URL('#website', siteURL).href },
+			about: { '@id': new URL('#person', siteURL).href },
+			inLanguage: 'en-CA',
+		},
+	],
+}
 ---
 
 
@@ -19,12 +72,26 @@ const { title, description, image = `${SITE_BASE}/profile.png` } = Astro.props
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="generator" content={Astro.generator} />
+<meta name="application-name" content={SITE_NAME} />
+<meta name="author" content={SITE_NAME} />
+<meta name="creator" content={SITE_NAME} />
+<meta name="publisher" content={SITE_NAME} />
+<meta name="format-detection" content="telephone=no,address=no,email=no" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="keywords" content={SITE_KEYWORDS.join(', ')} />
 
 <!-- Favicons -->
-<link rel="icon" type="image/svg+xml" href={`${SITE_BASE}/favicon.svg`} />
+<link id="favicon-svg" rel="icon" type="image/svg+xml" href={`${SITE_BASE}/favicon.svg`} />
+<link rel="icon" type="image/png" sizes="180x180" href={`${SITE_BASE}/apple-touch-icon.png`} />
+<link rel="shortcut icon" href={`${SITE_BASE}/apple-touch-icon.png`} />
 <link rel="apple-touch-icon" sizes="180x180" href={`${SITE_BASE}/apple-touch-icon.png`} />
 <link rel="mask-icon" href={`${SITE_BASE}/favicon.svg`} color="#0784b5" />
-<meta name="theme-color" content="#FFFFFF" />
+<link rel="manifest" href={`${SITE_BASE}/site.webmanifest`} />
+<meta name="apple-mobile-web-app-title" content={SITE_NAME} />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0d" />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
@@ -36,22 +103,28 @@ const { title, description, image = `${SITE_BASE}/profile.png` } = Astro.props
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:locale" content="en_CA" />
+<meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={socialImageURL} />
+<meta property="og:image:alt" content={`${title} — ${SITE_NAME}`} />
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
+<meta property="twitter:url" content={canonicalURL} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta property="twitter:image" content={socialImageURL} />
+<meta property="twitter:image:alt" content={`${title} — ${SITE_NAME}`} />
+
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
 <!-- RSS Auto-discovery -->
 <link
 	rel="alternate"
 	type="application/rss+xml"
 	title="Yixiang Qiu RSS Feed"
-	href={new URL('rss.xml', Astro.site)}
+	href={new URL('rss.xml', siteURL)}
 />

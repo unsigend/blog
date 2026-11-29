@@ -12,7 +12,7 @@ import { remarkModifiedTime } from "./src/plugins/remark-modified-time.mjs";
 
 // https://astro.build/config
 export default defineConfig({
-    site: "https://yixiang-blog.vercel.app",
+    site: "https://yixiangqiu.dev",
     integrations: [
         mdx(),
         sitemap(),

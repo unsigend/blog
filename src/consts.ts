@@ -1,9 +1,26 @@
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
 
-export const SITE_TITLE = "Yixiang Qiu | Software Developer";
+export const SITE_NAME = "Yixiang Qiu";
+export const SITE_URL = "https://yixiangqiu.dev";
+export const SITE_TITLE = `${SITE_NAME} | Software Developer`;
 export const SITE_DESCRIPTION =
-    "Personal site and blog by Yixiang Qiu — software developer student in Winnipeg, writing about low-level systems, software design, and full-stack development.";
+    "Portfolio, projects, and blog of Yixiang Qiu, also known as Qiu Yixiang — a software developer focused on low-level systems, software design, and full-stack development.";
+export const SITE_KEYWORDS = [
+    "Yixiang Qiu",
+    "Qiu Yixiang",
+    "Yixiang",
+    "software developer",
+    "software engineer",
+    "systems programming",
+    "low-level systems",
+    "full-stack development",
+    "Winnipeg developer",
+    "portfolio",
+    "blog",
+];
+export const PERSON_ALTERNATE_NAMES = ["Qiu Yixiang"];
+export const SITE_OG_IMAGE = "/apple-touch-icon.png";
 
 export const SITE_BASE = "";
 

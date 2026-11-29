@@ -1,0 +1,66 @@
+---
+import { Icon } from 'astro-icon/components'
+import type { Project } from '../data/projects'
+
+interface Props {
+    project: Project
+}
+
+const { project } = Astro.props
+const primaryLink = project.live ?? project.github?.[0] ?? '/projects'
+const primaryLabel = project.live ? 'Live Demo' : project.github?.length ? 'GitHub' : 'Projects'
+---
+
+<article class="border border-foreground/15 dark:border-foreground-dark/15 rounded-xl overflow-hidden flex flex-col">
+    {
+        project.image ? (
+            <div
+                class:list={[
+                    'h-44 p-2.5 flex items-center justify-center border-b border-foreground/10 dark:border-foreground-dark/10',
+                    project.imageStyle === 'contain' ? 'bg-white' : 'bg-neutral-900',
+                ]}
+            >
+                <img
+                    src={project.image}
+                    alt={project.name}
+                    class:list={[
+                        'w-full h-full rounded-md',
+                        project.imageStyle === 'contain' ? 'object-contain' : 'object-cover object-top',
+                    ]}
+                    loading="lazy"
+                />
+            </div>
+        ) : null
+    }
+
+    <div class="p-6 flex flex-col gap-4 flex-1">
+        <div class="space-y-2">
+            <h3 class="text-2xl font-semibold">{project.name}</h3>
+            <p class="text-sm opacity-70 leading-relaxed">{project.summary}</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+            {project.tech.slice(0, 3).map((tech) => (
+                <span class="text-xs px-2 py-1 border border-foreground/20 dark:border-foreground-dark/20 rounded-md opacity-70">
+                    {tech}
+                </span>
+            ))}
+        </div>
+
+        <div class="flex flex-wrap gap-4 mt-auto pt-2">
+            <a
+                href={primaryLink}
+                target={primaryLink.startsWith('http') ? '_blank' : undefined}
+                rel={primaryLink.startsWith('http') ? 'noopener noreferrer' : undefined}
+                class="flex items-center gap-1.5 text-sm hover:opacity-70 transition-opacity"
+            >
+                <Icon name={project.live ? 'mdi:open-in-new' : 'mdi:github'} size={16} />
+                {primaryLabel}
+            </a>
+            <a href="/projects" class="flex items-center gap-1.5 text-sm hover:opacity-70 transition-opacity">
+                <Icon name="mdi:arrow-right" size={16} />
+                View Details
+            </a>
+        </div>
+    </div>
+</article>
