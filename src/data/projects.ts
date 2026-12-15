@@ -33,17 +33,6 @@ export const featuredProjects: Project[] = [
 
 export const systemsProjects: Project[] = [
     {
-        name: 'qdis',
-        summary:
-            'An in-memory cache server written in Go that implements the Redis Serialization Protocol (RESP), compatible with redis-cli and redis-benchmark.',
-        status: 'In Progress',
-        tech: ['Go'],
-        role: 'Sole author.',
-        github: ['https://github.com/unsigend/qdis'],
-        image: '/projects/qdis.png',
-        imageStyle: 'contain',
-    },
-    {
         name: 'qunix',
         summary:
             'A minimal Unix-like kernel written in C and x86 assembly for i386, covering boot, paging, interrupts, process scheduling, synchronization primitives, and character devices.',
