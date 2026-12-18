@@ -1,14 +1,21 @@
 ---
-import type { CollectionEntry } from 'astro:content'
-import FormattedDate from '../components/FormattedDate.astro'
 import type { MarkdownHeading } from 'astro'
+import { Icon } from 'astro-icon/components'
+import BaseLayout from './BaseLayout.astro'
+import BlogCard from '../components/BlogCard.astro'
+import FormattedDate from '../components/FormattedDate.astro'
 import TableOfContents from '../components/TableOfContents.astro'
-import dayjs from 'dayjs'
+import { SITE_NAME } from '../consts'
+import { CATEGORIES } from '../data/categories'
+import { formatDate } from '../utils/date'
+import type { Post } from '../utils/posts'
 
-type Props = CollectionEntry<'blog'>['data'] & {
+type Props = Post['data'] & {
 	headings: MarkdownHeading[]
 	slug: string
 	remarkPluginFrontmatter: Record<string, string>
+	readingTime: number
+	relatedPosts: Post[]
 }
 
 const {
@@ -23,22 +30,18 @@ const {
 	headings,
 	slug,
 	remarkPluginFrontmatter,
+	readingTime,
+	relatedPosts,
 } = Astro.props
 
-import BaseLayout from './BaseLayout.astro'
-import { SITE_NAME } from '../consts'
-import { CATEGORIES } from '../data/categories'
-import { Icon } from 'astro-icon/components'
-
-// Cover image path - slug already includes category folder, so use it directly
-// slug format: "category/post-name" or just "post-name"
+// slug is "<category>/<post-name>", matching the image folder layout
 const coverImagePath = `/blogimages/${slug}/${coverImage || 'cover.png'}`
 
 // Last commit date of the post file, else the frontmatter dates
 const modifiedDate = remarkPluginFrontmatter.lastModified
 	? new Date(remarkPluginFrontmatter.lastModified)
 	: (updatedDate ?? pubDate)
-const lastModified = dayjs(modifiedDate).format('D MMM YYYY')
+const lastModified = formatDate(modifiedDate)
 
 const article = {
 	headline: title,
@@ -56,71 +59,87 @@ const article = {
 	article={article}
 >
 	<main>
-		<article>
-			<div class="app-container py-24">
-				<div class="max-w-7xl mx-auto">
-					<div class="flex flex-col lg:flex-row gap-12">
-						<!-- Main content - centered -->
-						<div class="flex-1 max-w-4xl mx-auto lg:mx-0 lg:pr-8">
-					<div class="space-y-6">
-						<!-- Title -->
+		<article class="app-container py-24">
+			<div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12">
+				<!-- Main column. w-full: with auto margins a flex item sizes to its content,
+				     so without it the widest equation or code line sets the column width.
+				     min-w-0 does the same job in the lg:flex-row layout. -->
+				<div class="w-full flex-1 min-w-0 max-w-4xl mx-auto lg:mx-0 lg:pr-8">
+					<header class="space-y-6">
 						<h1 class="text-4xl sm:text-5xl lg:text-6xl leading-tight font-bold tracking-tight">
 							{title}
 						</h1>
-						
-					<!-- Metadata -->
-					<div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 text-sm text-gray-600 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700 pb-8">
-						<span class="font-medium">
-							<FormattedDate date={pubDate} />
-						</span>
-						<span class="text-md opacity-70">
-							Updated: {lastModified}
-						</span>
-					</div>
 
-					<img
-						src={coverImagePath}
-						alt={title}
-						class="rounded-lg w-full max-w-2xl mx-auto"
-						loading="lazy"
-					/>
-					{coverImageCredit && (
-						<p class="mt-2 mb-8 opacity-80 italic text-sm">
-							Image Credit: {coverImageCredit}
-						</p>
-					)}
-					</div>
+						<div
+							class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700 pb-8"
+						>
+							<a href="/about" rel="author" class="font-medium hover:underline underline-offset-4">
+								{SITE_NAME}
+							</a>
+							<span aria-hidden="true">·</span>
+							<FormattedDate date={pubDate} />
+							<span aria-hidden="true">·</span>
+							<span>{readingTime} min read</span>
+							<span aria-hidden="true">·</span>
+							<span class="opacity-70">Updated {lastModified}</span>
+						</div>
+
+						<img
+							src={coverImagePath}
+							alt={title}
+							class="rounded-lg w-full max-w-2xl mx-auto"
+							fetchpriority="high"
+						/>
+						{
+							coverImageCredit && (
+								<p class="mt-2 mb-8 opacity-80 italic text-sm">Image Credit: {coverImageCredit}</p>
+							)
+						}
+					</header>
+
 					<div
 						class="prose prose-neutral prose-lg md:prose-xl dark:prose-invert prose-img:rounded-xl prose-figure:text-center prose-img:mx-auto"
 					>
 						<slot />
 					</div>
 
-					<!-- Suggest edit -->
 					<div class="flex justify-between mt-16 gap-4 flex-wrap italic">
 						<a
 							href={`https://github.com/unsigend/blog/edit/main/src/content/blog/${slug}.md`}
 							target="_blank"
 							rel="noopener noreferrer"
 							class="hover:underline underline-offset-4 opacity-70 hover:opacity-100"
-							><Icon name="mdi:pencil-outline" class="inline-block" />
+						>
+							<Icon name="mdi:pencil-outline" class="inline-block" />
 							Suggest an edit
 						</a>
-						<p class="opacity-70">
-							Last modified: {lastModified}
-						</p>
-					</div>
-						</div>
-						
-						<!-- Table of contents - right side -->
-						<div class="lg:w-80 lg:flex-shrink-0">
-							<div class="sticky top-28 hidden lg:block">
-								<TableOfContents headings={headings} />
-							</div>
-						</div>
+						<p class="opacity-70">Last modified: {lastModified}</p>
 					</div>
 				</div>
+
+				<aside class="lg:w-80 lg:flex-shrink-0">
+					<div class="sticky top-28 hidden lg:block">
+						<TableOfContents headings={headings} />
+					</div>
+				</aside>
 			</div>
 		</article>
+
+		{
+			relatedPosts.length > 0 && (
+				<section class="app-container pb-24">
+					<div class="max-w-7xl mx-auto border-t border-gray-200 dark:border-gray-700 pt-12">
+						<h2 class="section-title">More posts</h2>
+						<ul class="grid md:grid-cols-3 gap-6 mt-6">
+							{relatedPosts.map((post) => (
+								<li>
+									<BlogCard post={post} />
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
+			)
+		}
 	</main>
 </BaseLayout>

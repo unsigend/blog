@@ -3,6 +3,7 @@
 
 export const SITE_NAME = "Yixiang Qiu";
 export const SITE_URL = "https://yixiangqiu.dev";
+export const EMAIL = "qyixiang916@gmail.com";
 export const SITE_TITLE = `${SITE_NAME} | Software Developer`;
 export const SITE_DESCRIPTION =
     "Portfolio, projects, and blog of Yixiang Qiu, also known as Qiu Yixiang — a software developer focused on low-level systems, software design, and full-stack development.";

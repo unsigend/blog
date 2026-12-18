@@ -1,29 +1,12 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Alan Sans Font Face */
-@font-face {
-    font-family: "Alan Sans";
-    src: url("/fonts/AlanSans-Regular.ttf") format("truetype");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-/* Consolas Font Face */
-@font-face {
-    font-family: "Consolas";
-    src: url("/fonts/Consolas-Regular.ttf") format("truetype");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-    --font-sans: "Alan Sans", sans-serif;
-    --font-mono: "Consolas", monospace;
+    /* Self-hosted WOFF2 from @fontsource, imported in BaseLayout.astro */
+    --font-sans: "Alan Sans Variable", "Alan Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 
     --color-foreground: #0c0c0c;
     --color-foreground-dark: #fafafa;
@@ -79,7 +62,7 @@ html {
 .prose h4,
 .prose h5,
 .prose h6 {
-    font-family: var(--font-heading) !important;
+    font-family: var(--font-sans) !important;
     font-weight: 600;
 }
 
@@ -90,6 +73,29 @@ html {
 .prose em,
 .prose code:not(pre code) {
     font-family: var(--font-sans) !important;
+}
+
+/* Display math wider than the column scrolls on its own, like code blocks */
+.prose .katex-display {
+    position: relative;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.25rem;
+}
+
+/* Tables wider than a phone screen scroll sideways (desktop layout unchanged) */
+@media (width < 48rem) {
+    .prose table {
+        display: block;
+        overflow-x: auto;
+        /* clip KaTeX's absolutely positioned accessibility markup too */
+        position: relative;
+    }
+}
+
+/* Long URLs (e.g. in References) wrap instead of widening the page */
+.prose a {
+    overflow-wrap: anywhere;
 }
 
 /* Inline code: drop the backticks the typography plugin adds around it */
@@ -104,6 +110,6 @@ html {
 }
 
 .section-title {
-    font-family: var(--font-heading);
+    font-family: var(--font-sans);
     font-weight: 600;
 }

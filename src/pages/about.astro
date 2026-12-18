@@ -1,11 +1,19 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { Icon } from "astro-icon/components";
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { Icon } from 'astro-icon/components'
+import { EMAIL } from '../consts'
+
+// Grouped by where each is used. Only tools used in the projects on this site.
+const toolbox = [
+	{ area: 'Systems', items: ['C', 'C++', 'x86 Assembly', 'AArch64 Assembly', 'Linux Kernel', 'Make'] },
+	{ area: 'Web', items: ['TypeScript', 'React', 'Node.js', 'Express', 'NestJS', 'Go'] },
+	{ area: 'Data and Infra', items: ['PostgreSQL', 'Prisma', 'AWS S3', 'Docker', 'Git'] },
+]
 ---
 
 <BaseLayout
 	title="About | Yixiang Qiu"
-	description="About Yixiang Qiu — Application Development student at Red River College Polytechnic in Winnipeg, graduating May 2027."
+	description="About Yixiang Qiu — Application Development student at Red River College Polytechnic in Winnipeg."
 >
 	<main class="app-container pt-36">
 		<h1 class="text-6xl pb-2 font-bold">About</h1>
@@ -14,32 +22,52 @@ import { Icon } from "astro-icon/components";
 		<div
 			class="prose prose-neutral prose-lg md:prose-xl dark:prose-invert prose-img:rounded-xl prose-figure:text-center prose-img:mx-auto"
 		>
-			<p>I'm Yixiang Qiu, a software developer based in Winnipeg.</p>
 			<p>
-				At the application level, I build full-stack web applications
-				with React, Node.js, Express, Go, and PostgreSQL. I approach
-				software with an emphasis on correctness and maintainability —
-				writing code that is reasoned about, well-tested, and built to
+				I'm Yixiang Qiu, a software developer based in Winnipeg, studying Application
+				Development at Red River College Polytechnic.
+			</p>
+			<p>
+				At the application level, I build full-stack web applications with React, Node.js,
+				Express, Go, and PostgreSQL. I approach software with an emphasis on correctness and
+				maintainability — writing code that is reasoned about, well-tested, and built to
 				last beyond the initial implementation.
 			</p>
 			<p>
-				At the systems layer, I study how foundational components are
-				designed and implemented. Memory management, process scheduling,
-				ISA, thread pool, and the internal mechanics of tools like
-				databases engine and git internals — these are areas I explore
-				out of genuine curiosity, not just necessity. Rather than
-				treating the stack as a black box, I find that understanding
-				what happens underneath consistently makes me a sharper
-				developer at every layer above it. The blog is a direct
-				reflection of that interest.
+				At the systems layer, I study how foundational components are designed and
+				implemented: memory management, process scheduling, instruction set architectures,
+				thread pools, and the internals of tools like database engines and Git. These are
+				areas I explore out of genuine curiosity, not just necessity. Rather than treating
+				the stack as a black box, I find that understanding what happens underneath
+				consistently makes me a sharper developer at every layer above it. The blog is a
+				direct reflection of that interest.
 			</p>
 			<p>
-				Outside of software, I enjoy traveling, hiking, and spend a good
-				amount of time in open-world survival games. There's a common
-				thread: a large system to explore, no single right answer, and
-				the satisfaction of slowly figuring things out.
+				Outside of software, I enjoy traveling, hiking, and spend a good amount of time in
+				open-world survival games. There's a common thread: a large system to explore, no
+				single right answer, and the satisfaction of slowly figuring things out.
 			</p>
 		</div>
+
+		<div class="mt-16 max-w-4xl">
+			<h2 class="section-title">Toolbox</h2>
+			<dl class="mt-6 space-y-5">
+				{
+					toolbox.map(({ area, items }) => (
+						<div class="grid sm:grid-cols-[10rem_1fr] gap-2 sm:gap-6 items-baseline">
+							<dt class="font-medium">{area}</dt>
+							<dd class="flex flex-wrap gap-2">
+								{items.map((item) => (
+									<span class="text-sm px-2.5 py-1 border border-foreground/20 dark:border-foreground-dark/20 rounded-md opacity-80">
+										{item}
+									</span>
+								))}
+							</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+
 		<div class="flex flex-wrap gap-4 mt-12">
 			<a class="btn-secondary" href="/projects">
 				View Projects
@@ -49,8 +77,8 @@ import { Icon } from "astro-icon/components";
 				Read the Blog
 				<Icon size={20} name="mdi:arrow-right" />
 			</a>
-			<a class="btn-primary" href="mailto:qyixiang@rrc.ca">
-				qyixiang@rrc.ca
+			<a class="btn-primary" href={`mailto:${EMAIL}`}>
+				{EMAIL}
 				<Icon size={20} name="mdi:email-outline" />
 			</a>
 		</div>

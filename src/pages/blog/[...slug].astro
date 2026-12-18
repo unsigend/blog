@@ -1,20 +1,21 @@
 ---
-import { type CollectionEntry, getCollection } from 'astro:content'
 import BlogPostLayout from '../../layouts/BlogPostLayout.astro'
+import { getSortedPosts, readingTime, relatedPosts, type Post } from '@/utils/posts'
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog')
+	const posts = await getSortedPosts()
 	return posts.map((post) => ({
 		params: { slug: post.slug },
-		props: { post },
+		props: { post, related: relatedPosts(post, posts) },
 	}))
 }
 
 type Props = {
-	post: CollectionEntry<'blog'>
+	post: Post
+	related: Post[]
 }
 
-const { post } = Astro.props
+const { post, related } = Astro.props
 const { Content, headings, remarkPluginFrontmatter } = await post.render()
 ---
 
@@ -23,6 +24,8 @@ const { Content, headings, remarkPluginFrontmatter } = await post.render()
 	headings={headings}
 	slug={post.slug}
 	remarkPluginFrontmatter={remarkPluginFrontmatter}
+	readingTime={readingTime(post)}
+	relatedPosts={related}
 >
 	<Content />
 </BlogPostLayout>

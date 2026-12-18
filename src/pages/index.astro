@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
-import { SocialLinks } from '../consts'
+import { EMAIL, SocialLinks } from '../consts'
 import { Icon } from 'astro-icon/components'
 import BlogCard from '../components/BlogCard.astro'
 import HomeProjectCard from '../components/HomeProjectCard.astro'
@@ -8,11 +8,29 @@ import { homeFeaturedProjects } from '../data/projects'
 import { getSortedPosts } from '@/utils/posts'
 
 const posts = (await getSortedPosts()).slice(0, 4)
+
+const focusAreas = [
+	{
+		title: 'Full-Stack Applications',
+		text: 'Web applications with thoughtful product design, clean architecture, and reliable backend systems.',
+		tech: ['React', 'TypeScript', 'NestJS', 'PostgreSQL'],
+	},
+	{
+		title: 'Low-Level Systems',
+		text: 'Projects in C, operating systems, and tooling that strengthen my understanding of how software works under the hood.',
+		tech: ['C', 'x86 Assembly', 'Linux', 'Make'],
+	},
+	{
+		title: 'Technical Writing',
+		text: 'Notes and articles that turn deep topics into clear explanations, especially around systems and software design.',
+		tech: ['Markdown', 'KaTeX', 'TikZ'],
+	},
+]
 ---
 
 <BaseLayout
 	title="Yixiang Qiu | Software Developer"
-	description="Yixiang Qiu — software developer student based in Winnipeg. I write about low-level systems, software design, and full-stack development."
+	description="Yixiang Qiu, a software developer based in Winnipeg. Projects and writing on low-level systems, software design, and data structures and algorithms."
 >
 	<main
 		class="app-container flex flex-col gap-8 justify-center py-36 md:py-48 pt-44 md:pt-56 relative"
@@ -33,7 +51,7 @@ const posts = (await getSortedPosts()).slice(0, 4)
 				Blog
 				<Icon size={20} name="mdi:arrow-right" />
 			</a>
-			<a class="btn-secondary" href="mailto:qyixiang@rrc.ca">
+			<a class="btn-secondary" href={`mailto:${EMAIL}`}>
 				Email
 				<Icon size={20} name="mdi:email-outline" />
 			</a>
@@ -79,24 +97,21 @@ const posts = (await getSortedPosts()).slice(0, 4)
 			</p>
 		</div>
 		<div class="grid md:grid-cols-3 gap-4">
-			<div class="border border-foreground/15 dark:border-foreground-dark/15 rounded-xl p-6 space-y-3">
-				<h3 class="text-xl font-semibold">Full-Stack Applications</h3>
-				<p class="opacity-70 leading-relaxed">
-					Web applications with thoughtful product design, clean architecture, and reliable backend systems.
-				</p>
-			</div>
-			<div class="border border-foreground/15 dark:border-foreground-dark/15 rounded-xl p-6 space-y-3">
-				<h3 class="text-xl font-semibold">Low-Level Systems</h3>
-				<p class="opacity-70 leading-relaxed">
-					Projects in C, operating systems, and tooling that strengthen my understanding of how software works under the hood.
-				</p>
-			</div>
-			<div class="border border-foreground/15 dark:border-foreground-dark/15 rounded-xl p-6 space-y-3">
-				<h3 class="text-xl font-semibold">Technical Writing</h3>
-				<p class="opacity-70 leading-relaxed">
-					Notes and articles that turn deep topics into clear explanations, especially around systems and software design.
-				</p>
-			</div>
+			{
+				focusAreas.map((area) => (
+					<div class="border border-foreground/15 dark:border-foreground-dark/15 rounded-xl p-6 flex flex-col gap-3">
+						<h3 class="text-xl font-semibold">{area.title}</h3>
+						<p class="opacity-70 leading-relaxed">{area.text}</p>
+						<div class="flex flex-wrap gap-2 mt-auto pt-2">
+							{area.tech.map((tech) => (
+								<span class="text-xs px-2 py-1 border border-foreground/20 dark:border-foreground-dark/20 rounded-md opacity-70">
+									{tech}
+								</span>
+							))}
+						</div>
+					</div>
+				))
+			}
 		</div>
 	</section>
 
@@ -112,7 +127,7 @@ const posts = (await getSortedPosts()).slice(0, 4)
 		</a>
 	</section>
 
-	<!-- Recent Posts Section -->
+	<!-- About and contact -->
 	<section class="app-container py-42 grid lg:grid-cols-2 gap-28 lg:gap-10">
 		<div class="space-y-6">
 			<h2 class="section-title">About</h2>
@@ -132,7 +147,7 @@ const posts = (await getSortedPosts()).slice(0, 4)
 			<div class="flex flex-wrap mt-auto space-x-4">
 				<a
 					class="btn-primary"
-					href="mailto:qyixiang@rrc.ca"
+					href={`mailto:${EMAIL}`}
 					>Email me
 					<Icon height={20} name="mdi:email-outline" />
 				</a>

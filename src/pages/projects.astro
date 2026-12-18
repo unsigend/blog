@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { Icon } from 'astro-icon/components'
-import { featuredProjects, systemsProjects } from '../data/projects'
+import { featuredProjects, projectId, systemsProjects } from '../data/projects'
 ---
 
 <BaseLayout
@@ -23,7 +23,7 @@ import { featuredProjects, systemsProjects } from '../data/projects'
         <div class="grid md:grid-cols-2 gap-6">
             {
                 featuredProjects.map((project) => (
-                    <div class="rounded-xl overflow-hidden flex flex-col">
+                    <div id={projectId(project)} class="rounded-xl overflow-hidden flex flex-col">
                         <!-- Cover -->
                         {project.image ? (
                             <div
@@ -109,7 +109,7 @@ import { featuredProjects, systemsProjects } from '../data/projects'
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {
                 systemsProjects.map((project) => (
-                    <div class="border border-foreground/15 dark:border-foreground-dark/15 rounded-xl overflow-hidden flex flex-col">
+                    <div id={projectId(project)} class="border border-foreground/15 dark:border-foreground-dark/15 rounded-xl overflow-hidden flex flex-col">
                         <!-- Cover -->
                         {project.image ? (
                             <div

@@ -1,7 +1,6 @@
 export interface Project {
     name: string
     summary: string
-    status: 'Live' | 'In Progress' | 'Coming Soon'
     tech: string[]
     role: string
     github?: string[]
@@ -13,12 +12,16 @@ export interface Project {
     imageClass?: string
 }
 
+// Anchor id of a project's card on /projects, e.g. "progress-tracker"
+export function projectId(project: Project): string {
+    return project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+}
+
 export const featuredProjects: Project[] = [
     {
         name: 'Progress Tracker',
         summary:
             'A web application for tracking reading, course, and paper progress, with statistics, analytics, and cloud storage for files and covers.',
-        status: 'Live',
         tech: ['React', 'TypeScript', 'NestJS', 'PostgreSQL', 'Prisma', 'AWS S3'],
         role: 'Built the complete full-stack — React 19 client with TanStack Query, Recharts, and Radix UI; NestJS server following Hexagonal Architecture and DDD, with JWT/OAuth2 auth, Prisma ORM, and AWS S3 integration.',
         github: [
@@ -37,7 +40,6 @@ export const systemsProjects: Project[] = [
         name: 'qunix',
         summary:
             'A minimal Unix-like kernel written in C and x86 assembly for i386, covering boot, paging, interrupts, process scheduling, synchronization primitives, and character devices.',
-        status: 'In Progress',
         tech: ['C', 'x86 Assembly'],
         role: 'Sole author.',
         github: ['https://github.com/unsigend/qunix'],
@@ -49,7 +51,6 @@ export const systemsProjects: Project[] = [
         name: 'qlibc',
         summary:
             'A freestanding C standard library for Linux and qunix, implementing a subset of ISO C and POSIX with no host libc dependency, targeting x86_64, i386, and AArch64.',
-        status: 'In Progress',
         tech: ['C', 'x86 Assembly', 'AArch64 Assembly'],
         role: 'Sole author.',
         github: ['https://github.com/unsigend/qlibc'],
@@ -61,7 +62,6 @@ export const systemsProjects: Project[] = [
         name: 'qgit',
         summary:
             'A Git implementation in C modeled on Git v1.0.0, covering the object model, index, refs, and core plumbing commands. Compatible with standard Git repositories.',
-        status: 'In Progress',
         tech: ['C'],
         role: 'Sole author.',
         github: ['https://github.com/unsigend/qgit'],
@@ -72,7 +72,6 @@ export const systemsProjects: Project[] = [
         name: 'qds',
         summary:
             'A minimal data structure library in plain C17 with a consistent API: vector, deque, stack, queue, and linked lists, with a pluggable allocator and no dependencies beyond libc.',
-        status: 'In Progress',
         tech: ['C'],
         role: 'Sole author.',
         github: ['https://github.com/unsigend/qds'],
@@ -84,7 +83,6 @@ export const systemsProjects: Project[] = [
         name: 'util',
         summary:
             'A modular C utility library of independent, zero-dependency modules extending the standard C library. MIT licensed.',
-        status: 'Live',
         tech: ['C'],
         role: 'Sole author.',
         github: ['https://github.com/unsigend/util'],

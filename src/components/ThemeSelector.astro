@@ -1,55 +1,35 @@
 ---
 import { Icon } from 'astro-icon/components'
+
 const { class: className } = Astro.props
+
+const options = [
+	{ theme: 'auto', label: 'Auto', icon: 'mdi:theme-light-dark' },
+	{ theme: 'light', label: 'Light', icon: 'mdi:weather-sunny' },
+	{ theme: 'dark', label: 'Dark', icon: 'mdi:weather-night' },
+]
 ---
 
-<div class:list={[className, 'relative']}>
+<div class:list={[className, 'theme-selector relative']}>
 	<button
-		id="theme-toggle"
 		class="theme-toggle-btn"
 		aria-label="Toggle theme"
 		title="Change theme"
 		aria-expanded="false"
 		aria-haspopup="true"
 	>
-		<Icon
-			id="theme-icon"
-			name="mdi:theme-light-dark"
-			class="text-xl transition-transform duration-200"
-			aria-hidden
-		/>
+		<Icon name="mdi:theme-light-dark" class="text-xl" aria-hidden />
 	</button>
-	
-	<div
-		id="theme-dropdown"
-		class="theme-dropdown"
-		role="menu"
-		aria-labelledby="theme-toggle"
-	>
-		<button
-			data-theme="theme-auto"
-			class="theme-option"
-			role="menuitem"
-		>
-			<Icon name="mdi:theme-light-dark" class="text-lg" aria-hidden />
-			<span>Auto</span>
-		</button>
-		<button
-			data-theme="theme-light"
-			class="theme-option"
-			role="menuitem"
-		>
-			<Icon name="mdi:weather-sunny" class="text-lg" aria-hidden />
-			<span>Light</span>
-		</button>
-		<button
-			data-theme="theme-dark"
-			class="theme-option"
-			role="menuitem"
-		>
-			<Icon name="mdi:weather-night" class="text-lg" aria-hidden />
-			<span>Dark</span>
-		</button>
+
+	<div class="theme-dropdown" role="menu">
+		{
+			options.map((option) => (
+				<button data-theme={option.theme} class="theme-option" role="menuitem">
+					<Icon name={option.icon} class="text-lg" aria-hidden />
+					<span>{option.label}</span>
+				</button>
+			))
+		}
 	</div>
 </div>
 
@@ -57,10 +37,10 @@ const { class: className } = Astro.props
 	@reference "../styles/global.css";
 
 	.theme-toggle-btn {
-		@apply p-2 rounded-lg border border-foreground/20 dark:border-foreground-dark/20 
+		@apply p-2 rounded-lg border border-foreground/20 dark:border-foreground-dark/20
 		       bg-background/50 dark:bg-background-dark/50 backdrop-blur-sm
 		       hover:bg-foreground/5 dark:hover:bg-foreground-dark/5
-		       transition-all duration-200 ease-in-out;
+		       transition-all duration-200 ease-in-out cursor-pointer;
 	}
 
 	.theme-dropdown {
@@ -83,88 +63,49 @@ const { class: className } = Astro.props
 	.theme-option.active {
 		@apply bg-foreground/10 dark:bg-foreground-dark/10 font-medium cursor-default;
 	}
-
-	.theme-option:first-child {
-		@apply rounded-t-lg;
-	}
-
-	.theme-option:last-child {
-		@apply rounded-b-lg;
-	}
 </style>
 
 <script>
-	function initThemeSelector() {
-		const toggle = document.getElementById('theme-toggle');
-		const dropdown = document.getElementById('theme-dropdown');
-		
+	// The selector renders twice (desktop navbar and mobile menu), so wire up
+	// every instance rather than looking up a single id.
+	function markActive() {
+		const current = localStorage.theme ?? 'auto'
+		document.querySelectorAll<HTMLElement>('.theme-option').forEach((option) => {
+			option.classList.toggle('active', option.dataset.theme === current)
+		})
+	}
+
+	document.querySelectorAll<HTMLElement>('.theme-selector').forEach((root) => {
+		const toggle = root.querySelector<HTMLButtonElement>('.theme-toggle-btn')
+		const dropdown = root.querySelector<HTMLElement>('.theme-dropdown')
 		if (!toggle || !dropdown) {
-			return;
+			return
 		}
-		
-		const options = dropdown.querySelectorAll('.theme-option');
 
-		// Toggle dropdown
-		toggle.addEventListener('click', (e) => {
-			e.stopPropagation();
-			const isOpen = dropdown.classList.contains('open');
-			
-			if (isOpen) {
-				dropdown.classList.remove('open');
-				toggle.setAttribute('aria-expanded', 'false');
-			} else {
-				dropdown.classList.add('open');
-				toggle.setAttribute('aria-expanded', 'true');
-			}
-		});
+		const setOpen = (open: boolean) => {
+			dropdown.classList.toggle('open', open)
+			toggle.setAttribute('aria-expanded', String(open))
+		}
 
-		// Close dropdown when clicking outside
-		document.addEventListener('click', () => {
-			dropdown.classList.remove('open');
-			toggle.setAttribute('aria-expanded', 'false');
-		});
+		toggle.addEventListener('click', (event) => {
+			event.stopPropagation()
+			setOpen(!dropdown.classList.contains('open'))
+		})
+		document.addEventListener('click', () => setOpen(false))
 
-		// Handle theme selection
-		options.forEach(option => {
+		root.querySelectorAll<HTMLElement>('.theme-option').forEach((option) => {
 			option.addEventListener('click', () => {
-				const theme = (option as HTMLElement).dataset.theme;
-				
-				// Update active state
-				options.forEach(opt => opt.classList.remove('active'));
-				option.classList.add('active');
-				
-				// Apply theme
-				if (theme === 'theme-auto') {
-					localStorage.removeItem('theme');
-					// Recompute theme based on system preference
-					if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-						document.documentElement.classList.add('dark');
-					} else {
-						document.documentElement.classList.remove('dark');
-					}
+				if (option.dataset.theme === 'auto') {
+					localStorage.removeItem('theme')
 				} else {
-					localStorage.theme = theme?.replace('theme-', '') || 'light';
-					document.documentElement.classList.toggle('dark', theme === 'theme-dark');
+					localStorage.theme = option.dataset.theme
 				}
-				
-				// Close dropdown
-				dropdown.classList.remove('open');
-				toggle.setAttribute('aria-expanded', 'false');
-			});
-		});
+				window.applyTheme()
+				markActive()
+				setOpen(false)
+			})
+		})
+	})
 
-		// Set initial active state
-		const currentTheme = localStorage.theme || 'auto';
-		const activeOption = dropdown.querySelector(`[data-theme="theme-${currentTheme}"]`) as HTMLElement;
-		if (activeOption) {
-			activeOption.classList.add('active');
-		}
-	}
-
-	// Initialize when DOM is ready
-	if (document.readyState === 'loading') {
-		document.addEventListener('DOMContentLoaded', initThemeSelector);
-	} else {
-		initThemeSelector();
-	}
+	markActive()
 </script>

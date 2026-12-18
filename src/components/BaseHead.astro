@@ -140,6 +140,24 @@ const structuredData: Graph = {
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="mask-icon" href="/favicon.svg" color="#0784b5" />
 <link rel="manifest" href="/site.webmanifest" />
+
+<!-- Theme: runs before first paint so dark mode never flashes. "theme" in
+     localStorage is "light" or "dark"; absent means follow the OS. -->
+<script is:inline>
+	;(() => {
+		const media = window.matchMedia('(prefers-color-scheme: dark)')
+		window.applyTheme = () => {
+			const dark =
+				localStorage.theme === 'dark' || (!('theme' in localStorage) && media.matches)
+			document.documentElement.classList.toggle('dark', dark)
+			document
+				.getElementById('favicon-svg')
+				?.setAttribute('href', dark ? '/favicon-dark.svg' : '/favicon.svg')
+		}
+		window.applyTheme()
+		media.addEventListener('change', window.applyTheme)
+	})()
+</script>
 <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0d" />

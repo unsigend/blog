@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components'
-import type { Project } from '../data/projects'
+import { projectId, type Project } from '../data/projects'
 
 interface Props {
     project: Project
@@ -58,7 +58,7 @@ const primaryLabel = project.live ? 'Live Demo' : project.github?.length ? 'GitH
                 <Icon name={project.live ? 'mdi:open-in-new' : 'mdi:github'} size={16} />
                 {primaryLabel}
             </a>
-            <a href="/projects" class="flex items-center gap-1.5 text-sm hover:opacity-70 transition-opacity">
+            <a href={`/projects#${projectId(project)}`} class="flex items-center gap-1.5 text-sm hover:opacity-70 transition-opacity">
                 <Icon name="mdi:arrow-right" size={16} />
                 View Details
             </a>
