@@ -36,7 +36,6 @@ Each script renders TikZ to PNG and copies the result into `public/blogimages/`.
 
 Cloudflare Pages builds `main` with `npm run build` and serves `dist/` at
 [yixiangqiu.dev](https://yixiangqiu.dev). `public/_redirects` holds Pages redirects.
-`vercel.json` permanently redirects the old Vercel URL to the custom domain.
 
 ## License
 
