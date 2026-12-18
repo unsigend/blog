@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects (https://developers.cloudflare.com/pages/configuration/redirects/)
+# The algorithm category was renamed to dsa.
+/blog/algorithm/*  /blog/dsa/:splat  301

@@ -1,15 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
-import { SITE_BASE, SocialLinks } from '../consts'
+import { SocialLinks } from '../consts'
 import { Icon } from 'astro-icon/components'
 import BlogCard from '../components/BlogCard.astro'
 import HomeProjectCard from '../components/HomeProjectCard.astro'
 import { homeFeaturedProjects } from '../data/projects'
-import { getCollection } from 'astro:content'
+import { getSortedPosts } from '@/utils/posts'
 
-const posts = (await getCollection('blog'))
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-	.slice(0, 4)
+const posts = (await getSortedPosts()).slice(0, 4)
 ---
 
 <BaseLayout
@@ -121,7 +119,7 @@ const posts = (await getCollection('blog'))
 			<p class="text-lg max-w-xl pb-4">
 				My work spans full-stack development and low-level systems. I write about what I learn and what I find worth understanding in depth.
 			</p>
-			<a class="btn-secondary" href={`${SITE_BASE}/about`}
+			<a class="btn-secondary" href="/about"
 				>Read More
 				<Icon size={20} name="mdi:arrow-right" />
 			</a>

@@ -3,6 +3,7 @@ title: "x86 ISA"
 description: "An overview of the x86 Instruction Set Architecture (ISA), covering instruction formats, addressing modes, and fundamental assembly programming."
 pubDate: 2026-01-06
 category: low-level-system
+tags: ["x86", "x86-64", "instruction set architecture", "assembly", "registers", "addressing modes", "calling convention", "CSAPP"]
 coverImage: cover.png
 ---
 

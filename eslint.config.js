@@ -1,7 +1,6 @@
 import js from '@eslint/js'
 import astro from 'eslint-plugin-astro'
 import tseslint from 'typescript-eslint'
-import jsxA11y from 'eslint-plugin-jsx-a11y'
 import prettierConfig from 'eslint-config-prettier'
 
 export default [
@@ -10,18 +9,12 @@ export default [
 	...astro.configs.recommended,
 	prettierConfig,
 	{
-		// Apply jsx-a11y only to JSX/TSX files, not Astro
-		files: ['**/*.jsx', '**/*.tsx'],
-		...jsxA11y.flatConfigs.recommended,
-	},
-	{
 		rules: {
 			// Astro specific rules
 			'astro/no-conflict-set-directives': 'error',
 			'astro/no-unused-define-vars-in-style': 'error',
 			'astro/no-unused-css-selector': 'warn',
 			'astro/prefer-class-list-directive': 'error',
-			'astro/prefer-object-class-list': 'error',
 			'astro/prefer-split-class-list': 'error',
 
 			// TypeScript rules (strict)

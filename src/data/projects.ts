@@ -9,6 +9,7 @@ export interface Project {
     image?: string
     imageStyle?: 'cover' | 'contain'
     imageContainerClass?: string
+    // Extra classes on the <img>, e.g. padding for logos cropped tight to the text
     imageClass?: string
 }
 
@@ -42,6 +43,7 @@ export const systemsProjects: Project[] = [
         github: ['https://github.com/unsigend/qunix'],
         image: '/projects/qunix.png',
         imageStyle: 'contain',
+        imageClass: 'p-6',
     },
     {
         name: 'qlibc',
@@ -53,6 +55,7 @@ export const systemsProjects: Project[] = [
         github: ['https://github.com/unsigend/qlibc'],
         image: '/projects/qlibc.png',
         imageStyle: 'contain',
+        imageClass: 'p-6',
     },
     {
         name: 'qgit',
@@ -66,16 +69,16 @@ export const systemsProjects: Project[] = [
         imageStyle: 'contain',
     },
     {
-        name: 'collection',
+        name: 'qds',
         summary:
-            'A high-performance C data structure library with a clean public API, an integrated test suite, and build targets for library and test artifacts.',
+            'A minimal data structure library in plain C17 with a consistent API: vector, deque, stack, queue, and linked lists, with a pluggable allocator and no dependencies beyond libc.',
         status: 'In Progress',
         tech: ['C'],
         role: 'Sole author.',
-        github: ['https://github.com/unsigend/collection'],
-        image: '/projects/collection.png',
-        imageStyle: 'cover',
-        imageContainerClass: 'h-40',
+        github: ['https://github.com/unsigend/qds'],
+        image: '/projects/qds.png',
+        imageStyle: 'contain',
+        imageClass: 'mix-blend-multiply',
     },
     {
         name: 'util',
@@ -87,11 +90,13 @@ export const systemsProjects: Project[] = [
         github: ['https://github.com/unsigend/util'],
         image: '/projects/util.png',
         imageStyle: 'contain',
+        imageClass: 'mix-blend-multiply',
     },
 ]
 
-export const homeFeaturedProjects: Project[] = [
-    featuredProjects[0],
-    systemsProjects.find((project) => project.name === 'qgit')!,
-    systemsProjects.find((project) => project.name === 'qunix')!,
-]
+// Shown on the home page, in this order.
+const homeProjectNames = ['Progress Tracker', 'qgit', 'qunix']
+
+export const homeFeaturedProjects: Project[] = homeProjectNames.flatMap((name) =>
+    [...featuredProjects, ...systemsProjects].filter((project) => project.name === name)
+)

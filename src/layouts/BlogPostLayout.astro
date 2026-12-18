@@ -18,24 +18,43 @@ const {
 	updatedDate,
 	coverImageCredit,
 	coverImage,
+	category,
+	tags,
 	headings,
 	slug,
 	remarkPluginFrontmatter,
 } = Astro.props
 
 import BaseLayout from './BaseLayout.astro'
+import { SITE_NAME } from '../consts'
+import { CATEGORIES } from '../data/categories'
 import { Icon } from 'astro-icon/components'
 
 // Cover image path - slug already includes category folder, so use it directly
 // slug format: "category/post-name" or just "post-name"
 const coverImagePath = `/blogimages/${slug}/${coverImage || 'cover.png'}`
 
-const lastModified = remarkPluginFrontmatter.lastModified 
-	? dayjs(remarkPluginFrontmatter.lastModified).format('D MMM YYYY')
-	: dayjs(updatedDate || pubDate).format('D MMM YYYY')
+// Last commit date of the post file, else the frontmatter dates
+const modifiedDate = remarkPluginFrontmatter.lastModified
+	? new Date(remarkPluginFrontmatter.lastModified)
+	: (updatedDate ?? pubDate)
+const lastModified = dayjs(modifiedDate).format('D MMM YYYY')
+
+const article = {
+	headline: title,
+	published: pubDate,
+	modified: modifiedDate,
+	section: CATEGORIES[category].name,
+	tags,
+}
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+	title={`${title} | ${SITE_NAME}`}
+	description={description}
+	image={coverImagePath}
+	article={article}
+>
 	<main>
 		<article>
 			<div class="app-container py-24">

@@ -1,6 +1,5 @@
 ---
 import {
-	SITE_BASE,
 	SITE_DESCRIPTION,
 	SITE_KEYWORDS,
 	SITE_NAME,
@@ -9,61 +8,114 @@ import {
 	PERSON_ALTERNATE_NAMES,
 	SocialLinks,
 } from '@/consts'
+import type { BlogPosting, BreadcrumbList, Graph, Person, WebPage, WebSite } from 'schema-dts'
 import '../styles/global.css'
 import 'katex/dist/katex.min.css'
+
+// Set for blog posts: switches the page to an article for search engines.
+export interface ArticleMeta {
+	headline: string
+	published: Date
+	modified: Date
+	section: string
+	tags: string[]
+}
 
 interface Props {
 	title: string
 	description: string
 	image?: string
+	noindex?: boolean
+	article?: ArticleMeta
 }
 
 const siteURL = Astro.site ?? new URL(SITE_URL)
 const canonicalURL = new URL(Astro.url.pathname, siteURL)
 
-const { title, description, image = SITE_OG_IMAGE } = Astro.props
+const { title, description, image = SITE_OG_IMAGE, noindex = false, article } = Astro.props
 const socialImageURL = new URL(image, siteURL)
-const structuredData = {
-	'@context': 'https://schema.org',
-	'@graph': [
-		{
-			'@type': 'Person',
-			'@id': new URL('#person', siteURL).href,
-			name: SITE_NAME,
-			alternateName: PERSON_ALTERNATE_NAMES,
-			url: siteURL.href,
-			description: SITE_DESCRIPTION,
-			jobTitle: 'Software Developer',
-			image: new URL(SITE_OG_IMAGE, siteURL).href,
-			sameAs: SocialLinks.map((link) => link.url),
-			knowsAbout: [
-				'Low-level systems',
-				'Software design',
-				'Full-stack development',
-				'Systems programming',
-			],
-		},
-		{
-			'@type': 'WebSite',
-			'@id': new URL('#website', siteURL).href,
-			url: siteURL.href,
-			name: SITE_NAME,
-			alternateName: PERSON_ALTERNATE_NAMES,
-			description: SITE_DESCRIPTION,
+const robots = noindex
+	? 'noindex, follow'
+	: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+const keywords = article ? article.tags : SITE_KEYWORDS
+
+const personId = new URL('#person', siteURL).href
+const websiteId = new URL('#website', siteURL).href
+
+const person: Person = {
+	'@type': 'Person',
+	'@id': personId,
+	name: SITE_NAME,
+	alternateName: PERSON_ALTERNATE_NAMES,
+	url: siteURL.href,
+	description: SITE_DESCRIPTION,
+	jobTitle: 'Software Developer',
+	image: new URL(SITE_OG_IMAGE, siteURL).href,
+	sameAs: SocialLinks.map((link) => link.url),
+	knowsAbout: [
+		'Low-level systems',
+		'Software design',
+		'Data structures and algorithms',
+		'Systems programming',
+		'Full-stack development',
+	],
+}
+
+const website: WebSite = {
+	'@type': 'WebSite',
+	'@id': websiteId,
+	url: siteURL.href,
+	name: SITE_NAME,
+	alternateName: PERSON_ALTERNATE_NAMES,
+	description: SITE_DESCRIPTION,
+	inLanguage: 'en-CA',
+	publisher: { '@id': personId },
+}
+
+const page: BlogPosting | WebPage = article
+	? {
+			'@type': 'BlogPosting',
+			'@id': `${canonicalURL.href}#article`,
+			url: canonicalURL.href,
+			mainEntityOfPage: canonicalURL.href,
+			headline: article.headline,
+			description,
+			image: socialImageURL.href,
+			datePublished: article.published.toISOString(),
+			dateModified: article.modified.toISOString(),
+			author: { '@id': personId },
+			publisher: { '@id': personId },
+			articleSection: article.section,
+			keywords: article.tags,
+			isPartOf: { '@id': websiteId },
 			inLanguage: 'en-CA',
-			publisher: { '@id': new URL('#person', siteURL).href },
-		},
-		{
+		}
+	: {
 			'@type': 'WebPage',
 			'@id': `${canonicalURL.href}#webpage`,
 			url: canonicalURL.href,
 			name: title,
 			description,
-			isPartOf: { '@id': new URL('#website', siteURL).href },
-			about: { '@id': new URL('#person', siteURL).href },
+			isPartOf: { '@id': websiteId },
+			about: { '@id': personId },
 			inLanguage: 'en-CA',
-		},
-	],
+		}
+
+// Home > Blog > Post, shown by Google in place of the raw URL.
+const breadcrumb: BreadcrumbList | null = article
+	? {
+			'@type': 'BreadcrumbList',
+			itemListElement: [
+				{ '@type': 'ListItem', position: 1, name: 'Home', item: siteURL.href },
+				{ '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog/', siteURL).href },
+				{ '@type': 'ListItem', position: 3, name: article.headline, item: canonicalURL.href },
+			],
+		}
+	: null
+
+const structuredData: Graph = {
+	'@context': 'https://schema.org',
+	'@graph': breadcrumb ? [person, website, page, breadcrumb] : [person, website, page],
 }
 ---
 
@@ -78,17 +130,16 @@ const structuredData = {
 <meta name="publisher" content={SITE_NAME} />
 <meta name="format-detection" content="telephone=no,address=no,email=no" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-<meta name="keywords" content={SITE_KEYWORDS.join(', ')} />
+<meta name="robots" content={robots} />
+<meta name="keywords" content={keywords.join(', ')} />
 
 <!-- Favicons -->
-<link id="favicon-svg" rel="icon" type="image/svg+xml" href={`${SITE_BASE}/favicon.svg`} />
-<link rel="icon" type="image/png" sizes="180x180" href={`${SITE_BASE}/apple-touch-icon.png`} />
-<link rel="shortcut icon" href={`${SITE_BASE}/apple-touch-icon.png`} />
-<link rel="apple-touch-icon" sizes="180x180" href={`${SITE_BASE}/apple-touch-icon.png`} />
-<link rel="mask-icon" href={`${SITE_BASE}/favicon.svg`} color="#0784b5" />
-<link rel="manifest" href={`${SITE_BASE}/site.webmanifest`} />
+<link id="favicon-svg" rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="shortcut icon" href="/apple-touch-icon.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="mask-icon" href="/favicon.svg" color="#0784b5" />
+<link rel="manifest" href="/site.webmanifest" />
 <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0d" />
@@ -102,7 +153,7 @@ const structuredData = {
 <meta name="description" content={description} />
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={article ? 'article' : 'website'} />
 <meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:locale" content="en_CA" />
 <meta property="og:url" content={canonicalURL} />
@@ -110,16 +161,30 @@ const structuredData = {
 <meta property="og:description" content={description} />
 <meta property="og:image" content={socialImageURL} />
 <meta property="og:image:alt" content={`${title} — ${SITE_NAME}`} />
+{
+	article && (
+		<>
+			<meta property="article:published_time" content={article.published.toISOString()} />
+			<meta property="article:modified_time" content={article.modified.toISOString()} />
+			<meta property="article:author" content={new URL('/about/', siteURL)} />
+			<meta property="article:section" content={article.section} />
+			{article.tags.map((tag) => <meta property="article:tag" content={tag} />)}
+		</>
+	)
+}
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={canonicalURL} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={socialImageURL} />
-<meta property="twitter:image:alt" content={`${title} — ${SITE_NAME}`} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImageURL} />
+<meta name="twitter:image:alt" content={`${title} — ${SITE_NAME}`} />
 
-<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+<!-- Machine-readable summary of the site for AI assistants (llmstxt.org) -->
+<link rel="alternate" type="text/markdown" title="llms.txt" href={new URL('llms.txt', siteURL)} />
 
 <!-- RSS Auto-discovery -->
 <link

@@ -92,6 +92,12 @@ html {
     font-family: var(--font-sans) !important;
 }
 
+/* Inline code: drop the backticks the typography plugin adds around it */
+.prose code::before,
+.prose code::after {
+    content: none;
+}
+
 .prose pre,
 .prose pre code {
     font-family: var(--font-mono) !important;

@@ -22,8 +22,6 @@ export const SITE_KEYWORDS = [
 export const PERSON_ALTERNATE_NAMES = ["Qiu Yixiang"];
 export const SITE_OG_IMAGE = "/apple-touch-icon.png";
 
-export const SITE_BASE = "";
-
 export const SocialLinks = [
     {
         name: "GitHub",

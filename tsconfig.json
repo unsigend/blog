@@ -4,8 +4,7 @@
 		"strictNullChecks": true,
 		"baseUrl": ".",
 		"paths": {
-			"@/*": ["src/*"],
-			"@blogimages/*": ["src/assets/blogimages/*"]
+			"@/*": ["src/*"]
 		}
 	}
 }

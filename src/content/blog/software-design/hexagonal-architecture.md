@@ -5,6 +5,7 @@ pubDate: 2025-10-29
 updatedDate: 2025-10-29
 coverImageCredit: "Hexagonal Architecture Diagram"
 category: software-design
+tags: ["hexagonal architecture", "ports and adapters", "domain-driven design", "DDD", "layered architecture", "clean architecture", "software architecture"]
 ---
 
 ## Introduction

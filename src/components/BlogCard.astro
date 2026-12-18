@@ -1,30 +1,20 @@
 ---
-import { SITE_BASE } from '@/consts'
+import type { CollectionEntry } from 'astro:content'
+import { CATEGORIES } from '@/data/categories'
 import FormattedDate from './FormattedDate.astro'
 
+interface Props {
+	post: CollectionEntry<'blog'>
+}
+
 const { post } = Astro.props
-
-// Category display names
-const categoryNames = {
-	'algorithm': 'Algorithm',
-	'low-level-system': 'Low Level System',
-	'software-design': 'Software Design'
-}
-
-// Category colors
-const categoryColors = {
-	'algorithm': 'bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200',
-	'low-level-system': 'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200',
-	'software-design': 'bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200'
-}
-
-const category = (post.data.category || 'software-design') as keyof typeof categoryNames
-// slug already includes category folder, so use it directly
+const category = CATEGORIES[post.data.category]
+// post.slug is "<category>/<post-name>", matching the image folder layout
 const coverImagePath = `/blogimages/${post.slug}/${post.data.coverImage || 'cover.png'}`
 ---
 
 <a
-	href={`${SITE_BASE}/blog/${post.slug}/`}
+	href={`/blog/${post.slug}/`}
 	class="flex flex-col gap-4 pb-8 h-full group transition-colors"
 >
 	<img
@@ -34,8 +24,8 @@ const coverImagePath = `/blogimages/${post.slug}/${post.data.coverImage || 'cove
 		loading="lazy"
 	/>
 	<div class="flex items-center gap-2">
-		<span class={`px-3 py-1 rounded-full text-xs font-semibold ${categoryColors[category]}`}>
-			{categoryNames[category]}
+		<span class:list={['px-3 py-1 rounded-full text-xs font-semibold', category.badge]}>
+			{category.name}
 		</span>
 	</div>
 	<h4

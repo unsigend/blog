@@ -4,6 +4,7 @@ description: "An overview of bits, bytes, and integer representation in computer
 pubDate: 2026-01-01
 updatedDate: 2026-01-01
 category: low-level-system
+tags: ["integer representation", "two's complement", "unsigned integers", "bit manipulation", "integer overflow", "floating point", "IEEE 754", "CSAPP", "CMU 15-213"]
 coverImage: cover.gif
 ---
 

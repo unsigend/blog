@@ -1,0 +1,11 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "redirects": [
+        {
+            "source": "/:path*",
+            "has": [{ "type": "host", "value": "yixiang-blog.vercel.app" }],
+            "destination": "https://yixiangqiu.dev/:path*",
+            "permanent": true
+        }
+    ]
+}

@@ -3,6 +3,7 @@ title: "Malloc Implementation"
 description: "An overview of dynamic memory allocator internals: structure design, segregated free lists, fit algorithms, and coalescing strategies."
 pubDate: 2026-02-11
 category: low-level-system
+tags: ["malloc implementation", "memory allocator", "dynamic memory allocation", "segregated free list", "coalescing", "first fit", "best fit", "C"]
 coverImage: cover.png
 ---
 

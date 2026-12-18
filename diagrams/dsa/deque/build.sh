@@ -1,9 +1,9 @@
 #!/bin/sh
 # Build every deque figure: TikZ -> PDF (tectonic) -> PNG (pdftoppm),
-# then copy the PNGs into public/blogimages/algorithm/deque/.
+# then copy the PNGs into public/blogimages/dsa/deque/.
 set -e
 cd "$(dirname "$0")"
-out=../../../public/blogimages/algorithm/deque
+out=../../../public/blogimages/dsa/deque
 mkdir -p "$out"
 for f in ${@:-cover ring-layout layout-cases growth flatten shift}; do
     tectonic -X compile "$f.tex" >/dev/null

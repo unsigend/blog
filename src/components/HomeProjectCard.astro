@@ -26,6 +26,7 @@ const primaryLabel = project.live ? 'Live Demo' : project.github?.length ? 'GitH
                     class:list={[
                         'w-full h-full rounded-md',
                         project.imageStyle === 'contain' ? 'object-contain' : 'object-cover object-top',
+                        project.imageClass,
                     ]}
                     loading="lazy"
                 />

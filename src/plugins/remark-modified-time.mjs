@@ -1,11 +1,8 @@
-import { execSync } from "child_process";
+import { gitLastModified } from "./last-modified.mjs";
 
+// Exposes the post's last commit date as `remarkPluginFrontmatter.lastModified`.
 export function remarkModifiedTime() {
-    return function (tree, file) {
-        const filepath = file.history[0];
-        const result = execSync(
-            `git log -1 --pretty="format:%cI" "${filepath}"`
-        );
-        file.data.astro.frontmatter.lastModified = result.toString();
+    return function (_tree, file) {
+        file.data.astro.frontmatter.lastModified = gitLastModified(file.history[0]);
     };
 }

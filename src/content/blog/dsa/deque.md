@@ -2,13 +2,13 @@
 title: "Deque Implementation"
 description: "A generic double-ended queue in C built on a power-of-two ring buffer: index masking, growth with a wrapped layout, in-place flattening, and shifting the shorter side."
 pubDate: 2026-12-17
-category: algorithm
+category: dsa
 coverImage: cover.png
 ---
 
 ## Introduction
 
-This post walks through the design and implementation of a generic double-ended queue (deque) in C, written as part of **qds**, a small data structure library. The deque stores fixed-size elements by value in a single ring buffer and supports $O(1)$ push and pop at both ends, $O(1)$ random access, and insertion or deletion at any position.
+This post walks through the design and implementation of a generic double-ended queue (deque) in C, written as part of [qds](https://github.com/unsigend/qds), a small data structure library. The deque stores fixed-size elements by value in a single ring buffer and supports $O(1)$ push and pop at both ends, $O(1)$ random access, and insertion or deletion at any position.
 
 The focus is on the parts that make a ring buffer harder than a plain dynamic array: mapping logical indices to physical slots, growing a buffer whose contents wrap around its end, and making the contents contiguous again without extra memory.
 
@@ -30,7 +30,7 @@ $$
 
 The slot after the last element, $p(n)$, is where `push_back` writes. `push_front` moves the head back by one slot and writes there. Neither operation moves existing elements.
 
-<img src="/blogimages/algorithm/deque/ring-layout.png" alt="Physical and logical view of a wrapped deque" width="560" />
+<img src="/blogimages/dsa/deque/ring-layout.png" alt="Physical and logical view of a wrapped deque" width="560" />
 
 _Figure: A wrapped deque. The physical buffer holds $e_3, e_4, e_5$ before $e_0, e_1, e_2$, but the logical order starts at the head._
 
@@ -62,7 +62,7 @@ A division takes tens of cycles on current hardware while an AND takes one, and 
 
 At any moment the contents occupy one of three layouts. Every operation that touches the buffer as a whole, such as growth, flattening, and sorting, has to distinguish them.
 
-<img src="/blogimages/algorithm/deque/layout-cases.png" alt="Flat, offset, and wrapped layouts" width="620" />
+<img src="/blogimages/dsa/deque/layout-cases.png" alt="Flat, offset, and wrapped layouts" width="620" />
 
 _Figure: The same five elements in three layouts. Only the wrapped layout splits the contents into two pieces._
 
@@ -144,7 +144,7 @@ The guard matters: $\operatorname{clz}(0)$ is undefined, and $n = 1$ would compu
 
 Growing a flat or offset deque is a plain `realloc`. A wrapped deque needs one more step. After `realloc` the elements keep their physical slots, but the mask changes from $2^k - 1$ to $2^{k+1} - 1$, so the tail segment no longer follows the head segment logically. One of the two segments has to move into the new space.
 
-<img src="/blogimages/algorithm/deque/growth.png" alt="Growth of a wrapped deque" width="640" />
+<img src="/blogimages/dsa/deque/growth.png" alt="Growth of a wrapped deque" width="640" />
 
 _Figure: Growth from 8 to 16 slots. The shorter segment moves, and the other one stays in place._
 
@@ -207,7 +207,7 @@ $$
 \left(P^{R}\, Q^{R}\right)^{R} = Q\, P
 $$
 
-<img src="/blogimages/algorithm/deque/flatten.png" alt="Flatten by three reversals" width="620" />
+<img src="/blogimages/dsa/deque/flatten.png" alt="Flatten by three reversals" width="620" />
 
 _Figure: Rotating left by $h$ with three reversals. Free slots travel with $P$ and end up after the elements._
 
@@ -342,7 +342,7 @@ $$
 
 which makes operations near either end cheap. Deleting index $i$ is the mirror image, with $i$ elements in front and $n - i - 1$ behind.
 
-<img src="/blogimages/algorithm/deque/shift.png" alt="Insert by shifting the back side or the front side" width="520" />
+<img src="/blogimages/dsa/deque/shift.png" alt="Insert by shifting the back side or the front side" width="520" />
 
 _Figure: Inserting $x$ at $i = 2$. Shifting the front side moves two elements instead of four._
 
