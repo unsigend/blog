@@ -1,0 +1,23 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{../../style.tex}
+\begin{document}
+\begin{tikzpicture}
+    % Physical buffer: cap = 8, head = 5, len = 6.
+    \buf{0}{e_3, e_4, e_5, ., ., e_0, e_1, e_2}{p}
+    \slotidx{p}{7}
+    \node[lbl] at ($(p-0.west) + (-0.3, 0)$) {physical};
+
+    \draw[ptr] ($(p-5.south) + (0, -0.75)$) node[below] {head} -- (p-5.south);
+    \draw[ptr] ($(p-3.south) + (0, -0.75)$) node[below] {tail} -- (p-3.south);
+
+    % Logical view.
+    \begin{scope}[xshift=1cm]
+        \buf{-2.6}{e_0, e_1, e_2, e_3, e_4, e_5}{l}
+    \end{scope}
+    \foreach \i in {0,...,5} {\node[idx, below=1pt] at (l-\i.south) {\i};}
+    \node[lbl] at ($(p-0.west |- l-0.west) + (-0.3, 0)$) {logical};
+
+    \node[caption] at ($(p-0.west)!0.5!(p-7.east) + (0, -4.25)$)
+        {(a) Wrapped deque, $c = 8$, $h = 5$, $n = 6$};
+\end{tikzpicture}
+\end{document}

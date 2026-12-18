@@ -1,0 +1,35 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{../../style.tex}
+\tikzset{seg/.style={brace, decoration={mirror}}, seglbl/.style={font=\footnotesize, below=8pt},
+         stepnote/.style={anchor=west}, split/.style={dashed, black!60, line width=0.6pt}}
+\begin{document}
+\begin{tikzpicture}
+    % cap = 8, head = 5, len = 6. Rotate left by h = 5 with three reversals.
+    \buf{0}{e_3, e_4, e_5, ., ., e_0, e_1, e_2}{a}
+    \slotidx{a}{7}
+    \draw[seg] (a-0.south west) -- (a-4.south east) node[midway, seglbl] {$P = [0, h)$};
+    \draw[seg] (a-5.south west) -- (a-7.south east) node[midway, seglbl] {$Q = [h, c)$};
+
+    \buf{-2.0}{., ., e_5, e_4, e_3, e_0, e_1, e_2}{b}
+    \buf{-3.4}{., ., e_5, e_4, e_3, e_2, e_1, e_0}{c}
+    \buf{-4.8}{e_0, e_1, e_2, e_3, e_4, e_5, ., .}{d}
+
+    \foreach \r in {a, b, c} {
+        \draw[split] ($(\r-4.north east) + (0, 0.15)$) -- ($(\r-4.south east) + (0, -0.15)$);
+    }
+
+    \node[lbl] at ($(a-0.west) + (-0.3, 0)$) {start};
+    \node[lbl] at ($(b-0.west) + (-0.3, 0)$) {step 1};
+    \node[lbl] at ($(c-0.west) + (-0.3, 0)$) {step 2};
+    \node[lbl] at ($(d-0.west) + (-0.3, 0)$) {step 3};
+
+    \node[stepnote] at ($(b-7.east) + (0.4, 0)$) {reverse $P$};
+    \node[stepnote] at ($(c-7.east) + (0.4, 0)$) {reverse $Q$};
+    \node[stepnote] at ($(d-7.east) + (0.4, 0)$) {reverse $[0, c)$};
+
+    \draw[ptr] ($(d-0.south) + (0, -0.6)$) node[below] {head} -- (d-0.south);
+
+    \node[caption] at ($(d-0.west)!0.5!(d-7.east) + (0, -1.9)$)
+        {(d) In-place flatten by three reversals, $c = 8$, $h = 5$, $n = 6$};
+\end{tikzpicture}
+\end{document}

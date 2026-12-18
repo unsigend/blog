@@ -1,0 +1,36 @@
+% Shared TikZ style for all blog figures. Input from a figure as \input{../../style.tex}.
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\sansmath
+\usepackage{xifthen}
+\usetikzlibrary{patterns, arrows.meta, calc, decorations.pathreplacing, positioning}
+
+\tikzset{
+    every picture/.style={line width=0.6pt},
+    slot/.style={draw, minimum height=0.75cm, inner sep=0pt, outer sep=0pt,
+                 anchor=center, font=\normalsize},
+    free/.style={pattern=north east lines, pattern color=black!35},
+    idx/.style={font=\footnotesize, text=black!55},
+    lbl/.style={font=\normalsize, anchor=east},
+    ptr/.style={-{Stealth[length=2.2mm]}, line width=0.7pt},
+    move/.style={-{Stealth[length=2mm]}, line width=0.6pt, black!75},
+    brace/.style={decorate, decoration={brace, amplitude=5pt, raise=2pt}},
+    caption/.style={font=\large},
+}
+
+% \buf[slot width]{y}{labels}{name}
+% labels: comma list, "." marks a free slot. Nodes are named name-0, name-1, ...
+\newcommand{\buf}[4][1.0]{%
+    \foreach \lab [count=\i from 0] in {#3} {%
+        \pgfmathsetmacro{\x}{\i*#1}%
+        \ifthenelse{\equal{\lab}{.}}%
+            {\node[slot, free, minimum width=#1cm] (#4-\i) at (\x, #2) {};}%
+            {\node[slot, minimum width=#1cm] (#4-\i) at (\x, #2) {$\lab$};}%
+    }%
+}
+
+% \slotidx{name}{last index}: physical slot numbers above a buffer.
+\newcommand{\slotidx}[2]{%
+    \foreach \i in {0,...,#2} {\node[idx, above=1pt] at (#1-\i.north) {\i};}%
+}

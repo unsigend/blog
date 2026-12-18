@@ -1,0 +1,48 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{../../style.tex}
+\tikzset{seg/.style={brace, decoration={mirror}}, seglbl/.style={font=\footnotesize, below=8pt}}
+\begin{document}
+\begin{tikzpicture}
+    \def\w{0.72}
+    % Case 1: head = 6, head segment (2) shorter than tail segment (6).
+    \buf[\w]{0}{e_2, e_3, e_4, e_5, e_6, e_7, e_0, e_1}{a}
+    \slotidx{a}{7}
+    \draw[seg] (a-0.south west) -- (a-5.south east) node[midway, seglbl] {tail segment};
+    \draw[seg] (a-6.south west) -- (a-7.south east) node[midway, seglbl] {head segment};
+
+    \buf[\w]{-2.0}{e_2, e_3, e_4, e_5, e_6, e_7, e_0, e_1, ., ., ., ., ., ., ., .}{b}
+    \buf[\w]{-3.6}{e_2, e_3, e_4, e_5, e_6, e_7, ., ., ., ., ., ., ., ., e_0, e_1}{c}
+    \draw[move] (b-6.south) to[out=-15, in=165] (c-14.north);
+    \draw[move] (b-7.south) to[out=-15, in=165] (c-15.north);
+    \draw[ptr] ($(c-14.south) + (0, -0.6)$) node[below] {head} -- (c-14.south);
+
+    \node[lbl] at ($(a-0.west) + (-0.3, 0)$) {before};
+    \node[lbl] at ($(b-0.west) + (-0.3, 0)$) {realloc};
+    \node[lbl] at ($(c-0.west) + (-0.3, 0)$) {after};
+    \node[anchor=west, font=\bfseries] at ($(a-0.west) + (-1.9, 1.2)$)
+        {Head segment shorter: move it to the end};
+
+    % Case 2: head = 2, tail segment (2) shorter than head segment (6).
+    \begin{scope}[yshift=-7.0cm]
+    \buf[\w]{0}{e_6, e_7, e_0, e_1, e_2, e_3, e_4, e_5}{d}
+    \slotidx{d}{7}
+    \draw[seg] (d-0.south west) -- (d-1.south east) node[midway, seglbl] {tail segment};
+    \draw[seg] (d-2.south west) -- (d-7.south east) node[midway, seglbl] {head segment};
+
+    \buf[\w]{-2.0}{e_6, e_7, e_0, e_1, e_2, e_3, e_4, e_5, ., ., ., ., ., ., ., .}{e}
+    \buf[\w]{-3.6}{., ., e_0, e_1, e_2, e_3, e_4, e_5, e_6, e_7, ., ., ., ., ., .}{f}
+    \draw[move] (e-0.south) to[out=-15, in=165] (f-8.north);
+    \draw[move] (e-1.south) to[out=-15, in=165] (f-9.north);
+    \draw[ptr] ($(f-2.south) + (0, -0.6)$) node[below] {head} -- (f-2.south);
+
+    \node[lbl] at ($(d-0.west) + (-0.3, 0)$) {before};
+    \node[lbl] at ($(e-0.west) + (-0.3, 0)$) {realloc};
+    \node[lbl] at ($(f-0.west) + (-0.3, 0)$) {after};
+    \node[anchor=west, font=\bfseries] at ($(d-0.west) + (-1.9, 1.2)$)
+        {Tail segment shorter: move it past the old end};
+    \end{scope}
+
+    \node[caption] at ($(f-0.west)!0.5!(f-15.east) + (0, -1.9)$)
+        {(c) Growth from $c = 8$ to $c = 16$ with a wrapped deque};
+\end{tikzpicture}
+\end{document}

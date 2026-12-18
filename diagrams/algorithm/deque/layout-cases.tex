@@ -1,0 +1,22 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{../../style.tex}
+\begin{document}
+\begin{tikzpicture}
+    % Same five elements, cap = 8, three placements of the head.
+    \buf{0}{e_0, e_1, e_2, e_3, e_4, ., ., .}{a}
+    \buf{-1.6}{., ., ., e_0, e_1, e_2, e_3, e_4}{b}
+    \buf{-3.2}{e_2, e_3, e_4, ., ., ., e_0, e_1}{c}
+    \slotidx{a}{7}
+
+    \node[lbl] at ($(a-0.west) + (-0.3, 0)$) {flat};
+    \node[lbl] at ($(b-0.west) + (-0.3, 0)$) {offset};
+    \node[lbl] at ($(c-0.west) + (-0.3, 0)$) {wrapped};
+
+    \node[anchor=west] at ($(a-7.east) + (0.4, 0)$) {$h = 0$};
+    \node[anchor=west] at ($(b-7.east) + (0.4, 0)$) {$h > 0,\ h + n \le c$};
+    \node[anchor=west] at ($(c-7.east) + (0.4, 0)$) {$h + n > c$};
+
+    \node[caption] at ($(c-0.west)!0.5!(c-7.east) + (0, -1.3)$)
+        {(b) Three layouts of the same deque, $c = 8$, $n = 5$};
+\end{tikzpicture}
+\end{document}

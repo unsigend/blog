@@ -1,0 +1,36 @@
+\documentclass[tikz, border=0pt]{standalone}
+\input{../../style.tex}
+\begin{document}
+\begin{tikzpicture}
+    % Ring view: cap = 8, head = 5, len = 6, slots clockwise from the top.
+    \def\R{2.4} \def\r{1.25}
+    \foreach \k/\lab in {0/e_3, 1/e_4, 2/e_5, 3/., 4/., 5/e_0, 6/e_1, 7/e_2} {
+        \pgfmathsetmacro{\a}{112.5 - \k*45}
+        \pgfmathsetmacro{\b}{\a - 45}
+        \pgfmathsetmacro{\m}{\a - 22.5}
+        \ifthenelse{\equal{\lab}{.}}
+            {\draw[free] (\a:\R) arc[start angle=\a, end angle=\b, radius=\R]
+                -- (\b:\r) arc[start angle=\b, end angle=\a, radius=\r] -- cycle;}
+            {\draw (\a:\R) arc[start angle=\a, end angle=\b, radius=\R]
+                -- (\b:\r) arc[start angle=\b, end angle=\a, radius=\r] -- cycle;
+             \node at (\m:{(\R+\r)/2}) {$\lab$};}
+        \node[idx] at (\m:{\R + 0.35}) {\k};
+    }
+    \node at (0, 0.3) {head};
+    \draw[ptr] (0, 0.02) -- (-112.5:{\r - 0.04});
+
+    % Linear view of the same buffer.
+    \begin{scope}[xshift=4.9cm]
+        \buf{0}{e_3, e_4, e_5, ., ., e_0, e_1, e_2}{p}
+        \slotidx{p}{7}
+        \draw[ptr] ($(p-5.south) + (0, -0.7)$) node[below] {head} -- (p-5.south);
+        \draw[ptr] ($(p-3.south) + (0, -0.7)$) node[below] {tail} -- (p-3.south);
+    \end{scope}
+    \draw[-{Stealth[length=3mm]}, line width=0.8pt] (3.2, 0) -- (4.1, 0);
+    % Pad to 16:9 so the blog card (aspect-video, object-cover) shows everything.
+    \path let \p1 = (current bounding box.center),
+               \p2 = ($(current bounding box.east) - (current bounding box.west)$),
+               \n1 = {\x2 + 1.2cm}, \n2 = {\n1 * 9 / 16} in
+        ($(\x1 - \n1/2, \y1 - \n2/2)$) rectangle ($(\x1 + \n1/2, \y1 + \n2/2)$);
+\end{tikzpicture}
+\end{document}
