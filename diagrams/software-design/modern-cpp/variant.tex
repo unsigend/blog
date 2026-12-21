@@ -1,0 +1,34 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{../../style.tex}
+\tikzset{
+    cell/.style={slot, font=\small},
+    gray/.style={cell, fill=black!8},
+}
+\begin{document}
+\begin{tikzpicture}
+    % std::variant: index plus inline storage.
+    \node[anchor=west, font=\bfseries] at (0, 1.3) {\ttfamily std::variant<Insert, Select>};
+    \node[gray, minimum width=1.3cm, anchor=west] (idx) at (0, 0) {index};
+    \node[cell, minimum width=4.2cm, anchor=west] (st) at (idx.east) {storage};
+    \draw[brace, decoration={mirror}] (st.south west) -- (st.south east)
+        node[midway, below=8pt, font=\small] {max(sizeof(Insert), sizeof(Select))};
+    \node[font=\small] at ($(idx.west)!0.5!(st.east) + (0, -1.6)$) {one object, no allocation};
+
+    % Class hierarchy: owning pointer, heap object, vtable.
+    \begin{scope}[xshift=7.6cm]
+    \node[anchor=west, font=\bfseries] at (0, 1.3) {\ttfamily std::unique\_ptr<Statement>};
+    \node[cell, minimum width=1.3cm, anchor=west] (p) at (0, 0) {};
+    \fill (p.center) circle (1.6pt);
+    \node[gray, minimum width=1.1cm, anchor=west] (vp) at (2.2, -1.6) {vptr};
+    \node[cell, minimum width=2.2cm, anchor=west] (fl) at (vp.east) {Insert fields};
+    \node[gray, minimum width=2.2cm, anchor=west] (vt) at (2.2, -3.2) {vtable};
+    \draw[ptr] (p.center) |- (vp.west);
+    \draw[ptr] (vp.south) -- (vp.south |- vt.north);
+    \node[font=\small, anchor=west] at ($(fl.east) + (0.2, 0)$) {heap};
+    \node[font=\small, anchor=west] at ($(vt.east) + (0.2, 0)$) {static, one per class};
+    \end{scope}
+
+    \node[caption] at (6.8, -4.4)
+        {(e) A closed set of types inline, or an open set behind a pointer};
+\end{tikzpicture}
+\end{document}

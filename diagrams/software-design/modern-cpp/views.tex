@@ -1,0 +1,43 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{../../style.tex}
+\tikzset{
+    seg/.style={brace, decoration={mirror}},
+    ch/.style={slot, minimum width=0.5cm, font=\ttfamily},
+    off/.style={idx, below=1pt},
+}
+\begin{document}
+\begin{tikzpicture}
+    % A page with a 4-byte header and two rows of 291 bytes.
+    \draw[fill=black!8] (0, 0) rectangle (0.6, 0.75);
+    \draw (0.6, 0) rectangle (3.4, 0.75);
+    \draw (3.4, 0) rectangle (6.2, 0.75);
+    \draw[free] (6.2, 0) rectangle (10, 0.75);
+    \draw (0, 0) rectangle (10, 0.75);
+    \node at (0.3, 0.375) {\footnotesize hdr};
+    \node at (2.0, 0.375) {row 0};
+    \node at (4.8, 0.375) {row 1};
+    \foreach \x/\o in {0/0, 0.6/4, 3.4/295, 6.2/586, 10/4096}
+        \node[idx, anchor=north] at (\x, -0.05) {\o};
+    \draw[brace] (0, 0.75) -- (10, 0.75)
+        node[midway, above=8pt, font=\ttfamily\small] {std::span<std::byte, 4096> page};
+    \draw[seg] (0.6, -0.45) -- (3.4, -0.45)
+        node[midway, below=8pt, font=\ttfamily\small] {page.subspan(4, 291)};
+    \node[lbl] at (-0.3, 0.375) {buffer};
+
+    % A string and a view of its first word.
+    \begin{scope}[yshift=-3.6cm]
+    \foreach \c [count=\i from 0] in {i, n, s, e, r, t, \textvisiblespace, 1, \textvisiblespace, a, l, i, c, e}
+        \node[ch] (s-\i) at (0.25 + \i*0.5, 0.375) {\c};
+    \draw[brace] (s-0.north west) -- (s-13.north east)
+        node[midway, above=8pt, font=\ttfamily\small] {std::string line};
+    \draw[seg] (s-0.south west) -- (s-5.south east)
+        node[midway, below=8pt, font=\ttfamily\small] {first\_word(line)};
+    \node[lbl] at (-0.3, 0.375) {string};
+    \node[anchor=west, align=left, font=\small] at (7.6, 0.375)
+        {view: pointer + length\\no copy, no ownership};
+    \end{scope}
+
+    \node[caption] at (5, -5.6)
+        {(b) A view is a window into memory owned by someone else};
+\end{tikzpicture}
+\end{document}

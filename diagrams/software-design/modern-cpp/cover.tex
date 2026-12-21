@@ -1,0 +1,25 @@
+\documentclass[tikz, border=0pt]{standalone}
+\input{../../style.tex}
+\tikzset{
+    old/.style={draw, minimum width=5.4cm, minimum height=0.8cm, font=\ttfamily},
+    new/.style={old, fill=black!8},
+}
+\begin{document}
+\begin{tikzpicture}
+    \foreach \o/\n [count=\i from 0] in {
+        {T* p, size\_t n}/{std::span<T>},
+        {memcpy(\&x, p, 4)}/{std::bit\_cast<T>(b)},
+        {int f(T* out)}/{std::expected<T, E>},
+        {union + tag}/{std::variant<A, B>},
+        {printf("\%d", x)}/{std::print("\{\}", x)}} {
+        \node[old] (o\i) at (0, -\i*1.15) {\o};
+        \node[new] (n\i) at (7.4, -\i*1.15) {\n};
+        \draw[-{Stealth[length=3mm]}, line width=0.8pt] (o\i.east) -- (n\i.west);
+    }
+    % Pad to 16:9 so the blog card (aspect-video, object-cover) shows everything.
+    \path let \p1 = (current bounding box.center),
+               \p2 = ($(current bounding box.east) - (current bounding box.west)$),
+               \n1 = {\x2 + 1.6cm}, \n2 = {\n1 * 9 / 16} in
+        ($(\x1 - \n1/2, \y1 - \n2/2)$) rectangle ($(\x1 + \n1/2, \y1 + \n2/2)$);
+\end{tikzpicture}
+\end{document}
