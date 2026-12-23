@@ -1,0 +1,34 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{local.tex}
+\tikzset{
+    p/.style={slot, minimum width=0.9cm},
+    n/.style={p, fill=black!18},
+    c/.style={slot, minimum width=0.3cm, fill=black!70},
+}
+\begin{document}
+\begin{tikzpicture}
+    \node[tx, font=\bfseries, anchor=west] at (-0.5, 1.0) {rollback journal};
+    \foreach \s/\t [count=\i from 0] in {n/A', n/B', p/C} \node[\s] at (\i*0.9, 0) {$\t$};
+    \foreach \s/\t [count=\i from 0] in {p/A, p/B} \node[\s] (j\i) at (\i*0.9, -2.0) {$\t$};
+    \node[lbl] at (-0.7, 0) {database};
+    \node[lbl] at (-0.7, -2.0) {journal};
+    \draw[ptr] (0.45, -1.6) -- node[right, font=\small] {rollback} (0.45, -0.4);
+
+    \begin{scope}[xshift=6.6cm]
+    \node[tx, font=\bfseries, anchor=west] at (-0.5, 1.0) {write-ahead log};
+    \foreach \t [count=\i from 0] in {A, B, C} \node[p] at (\i*0.9, 0) {$\t$};
+    \node[lbl] at (-0.7, 0) {database};
+    \node[lbl] at (-0.7, -2.0) {WAL};
+    \node[n] at (0, -2.0) {$A'$};
+    \node[n] at (0.9, -2.0) {$B'$};
+    \node[c] at (1.5, -2.0) {};
+    \node[n] at (2.1, -2.0) {$A''$};
+    \node[c] at (2.7, -2.0) {};
+    \draw[dashed] (2.85, -2.0) -- (4.2, -2.0) node[right, font=\small] {append};
+    \draw[ptr] (0.45, -1.6) -- node[right, font=\small] {checkpoint} (0.45, -0.4);
+    \draw[ptr] (1.65, -3.05) node[below, font=\small] {reader's end mark} -- (1.65, -2.42);
+    \draw[ptr] (2.7, -1.15) node[above, font=\small, xshift=0.5cm] {commit} -- (2.7, -1.58);
+    \end{scope}
+    \node[caption] at (4.4, -4.3) {(k) Old pages in the journal, or new pages in the log};
+\end{tikzpicture}
+\end{document}

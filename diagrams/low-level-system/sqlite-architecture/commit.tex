@@ -1,0 +1,29 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{local.tex}
+\tikzset{
+    p/.style={slot, minimum width=0.85cm, minimum height=0.7cm},
+    n/.style={p, fill=black!18},
+    f/.style={p, free},
+}
+\newcommand{\row}[6]{%
+    \node[lbl, align=right, font=\small] at (-0.8, #1) {#2};
+    \foreach \s/\t [count=\i from 0] in {#3} \node[\s] at (\i*0.85, #1) {$\t$};
+    \foreach \s/\t [count=\i from 0] in {#4} \node[\s] at (3.3+\i*0.85, #1) {$\t$};
+    \foreach \s/\t [count=\i from 0] in {#5} \node[\s] at (5.7+\i*0.85, #1) {$\t$};
+    \node[anchor=west, font=\small, align=left] at (8.6, #1) {#6};
+}
+\begin{document}
+\begin{tikzpicture}
+    \node[tx, font=\bfseries] at (0.85, 1.0) {page cache};
+    \node[tx, font=\bfseries] at (3.75, 1.0) {journal};
+    \node[tx, font=\bfseries] at (6.55, 1.0) {database};
+    \node[tx, font=\bfseries, anchor=west] at (8.6, 1.0) {after a crash here};
+    \row{0}{1. modify\\in cache}{n/A', n/B', p/C}{f/, f/}{p/A, p/B, p/C}{old state, file untouched}
+    \row{-1.4}{2. sync\\journal}{n/A', n/B', p/C}{p/A, p/B}{p/A, p/B, p/C}{old state, journal replayed}
+    \row{-2.8}{3. write and\\sync database}{n/A', n/B', p/C}{p/A, p/B}{n/A', f/?, p/C}{old state, journal replayed}
+    \row{-4.2}{4. delete\\journal}{p/A', p/B', p/C}{}{n/A', n/B', p/C}{new state}
+    \node[font=\small] at (3.75, -4.2) {none};
+    \draw[dashed] (-2.9, -3.5) -- (12.7, -3.5) node[above left=-1pt, font=\small] {commit point};
+    \node[caption] at (5.0, -5.4) {(j) Atomic commit with a rollback journal};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,13 @@
+% Style for this post: the shared style with one line width, no gray arrows,
+% and single-line labels on a common baseline.
+\input{../../style.tex}
+\tikzset{
+    every picture/.style={line width=0.9pt},
+    ptr/.style={-{Stealth[length=2.4mm]}, line width=0.9pt},
+    move/.style={ptr},
+    ret/.style={ptr, dashed},
+    aux/.style={black!60},
+    idx/.style={font=\footnotesize, text=black!75},
+    free/.style={pattern=north east lines, pattern color=black!50},
+    tx/.style={text height=1.6ex, text depth=0.45ex},
+}

@@ -1,0 +1,25 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{local.tex}
+\tikzset{
+    st/.style={draw, rounded corners=3pt, minimum width=2.35cm, minimum height=0.85cm, tx, font=\small},
+    nt/.style={font=\small, align=center, anchor=north, inner ysep=2pt},
+}
+\begin{document}
+\begin{tikzpicture}
+    \foreach \s/\n [count=\i from 0] in {
+        UNLOCKED/{no access},
+        SHARED/{reading},
+        RESERVED/{writing to cache\\others still read},
+        PENDING/{waiting for readers\\no new readers},
+        EXCLUSIVE/{writing the file\\no one else reads}} {
+        \node[st] (s\i) at (\i*3.8, 0) {\s};
+        \node[nt] at (\i*3.8, -0.55) {\n};
+    }
+    \draw[ptr] (s0) -- node[above, font=\small] {read} (s1);
+    \draw[ptr] (s1) -- node[above, font=\small] {write} (s2);
+    \draw[ptr] (s2) -- node[above, font=\small] {commit} (s3);
+    \draw[ptr] (s3) -- (s4);
+    \draw[move] (s4.north) -- ++(0, 0.75) -| node[pos=0.25, above, font=\small] {commit done or rolled back} (s0.north);
+    \node[caption] at (7.6, -2.3) {(i) Lock states of one connection};
+\end{tikzpicture}
+\end{document}

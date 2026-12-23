@@ -1,0 +1,28 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{local.tex}
+\tikzset{
+    pg/.style={draw, minimum height=0.95cm, inner xsep=7pt, font=\ttfamily\small},
+    nt/.style={font=\small, align=center},
+}
+\begin{document}
+\begin{tikzpicture}
+    \node[tx, font=\bfseries] at (0, 1.0) {table b-tree: users};
+    \node[pg] (tr) at (0, 0) {2};
+    \node[pg, align=left] (tl) at (-1.9, -1.9) {1: alice, 30\\2: bob, 25};
+    \node[pg, align=left] (tg) at (1.9, -1.9) {3: carol, 41\\4: dave, 19};
+    \draw[ptr] (tr.south west) -- node[above left=-1pt, font=\small] {$\le 2$} (tl.north);
+    \draw[ptr] (tr.south east) -- node[above right=-1pt, font=\small] {$> 2$} (tg.north);
+    \node[nt] at (0, -3.1) {interior: rowids only\\leaves: rowid and full record};
+
+    \begin{scope}[xshift=8.6cm]
+    \node[tx, font=\bfseries] at (0, 1.0) {index b-tree: users\_name};
+    \node[pg] (ir) at (0, 0) {(carol, 3)};
+    \node[pg, align=left] (il) at (-1.7, -1.9) {(alice, 1)\\(bob, 2)};
+    \node[pg] (ig) at (1.7, -1.9) {(dave, 4)};
+    \draw[ptr] (ir.south west) -- node[above left=-1pt, font=\small] {$<$} (il.north);
+    \draw[ptr] (ir.south east) -- node[above right=-1pt, font=\small] {$>$} (ig.north);
+    \node[nt] at (0, -3.1) {every node holds entries\\entry: (indexed value, rowid)};
+    \end{scope}
+    \node[caption] at (4.3, -4.4) {(d) The two kinds of tree};
+\end{tikzpicture}
+\end{document}

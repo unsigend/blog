@@ -1,0 +1,31 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{local.tex}
+\tikzset{
+    hd/.style={draw, fill=black!8, minimum width=2.6cm, minimum height=0.8cm, tx},
+    m/.style={ptr}, r/.style={ret},
+    t/.style={midway, above=-1pt, font=\small, tx},
+}
+\begin{document}
+\begin{tikzpicture}
+    \foreach \n/\x in {Application/0, Virtual machine/4, B-tree/8, Pager/12, OS interface/16} {
+        \node[hd] at (\x, 0) {\n};
+        \draw[aux] (\x, -0.38) -- (\x, -10.4);
+    }
+    \draw[m] (0, -1.0) -- node[t] {step} (4, -1.0);
+    \draw[m] (4, -1.6) -- node[t] {begin read} (8, -1.6);
+    \draw[m] (8, -2.2) -- node[t] {shared lock} (12, -2.2);
+    \draw[m] (12, -2.8) -- node[t] {lock file} (16, -2.8);
+    \draw[m] (4, -3.6) -- node[t] {seek index: 'bob'} (8, -3.6);
+    \draw[m] (8, -4.2) -- node[t] {get page 3} (12, -4.2);
+    \draw[m] (12, -4.8) -- node[t] {read 4096 at 8192} (16, -4.8);
+    \draw[r] (8, -5.4) -- node[t] {entry (bob, 2)} (4, -5.4);
+    \draw[m] (4, -6.2) -- node[t] {seek table: 2} (8, -6.2);
+    \draw[m] (8, -6.8) -- node[t] {get page 2} (12, -6.8);
+    \draw[m] (12, -7.4) -- node[t] {read 4096 at 4096} (16, -7.4);
+    \draw[r] (8, -8.0) -- node[t] {record (NULL, bob, 25)} (4, -8.0);
+    \draw[r] (4, -8.6) -- node[t] {row: 25} (0, -8.6);
+    \draw[m] (0, -9.4) -- node[t] {step} (4, -9.4);
+    \draw[r] (4, -10.0) -- node[t] {done, lock released} (0, -10.0);
+    \node[caption] at (8, -11.3) {(l) \texttt{SELECT age FROM users WHERE name = 'bob'}, cold cache};
+\end{tikzpicture}
+\end{document}

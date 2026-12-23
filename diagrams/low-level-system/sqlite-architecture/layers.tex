@@ -1,0 +1,34 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{local.tex}
+\tikzset{
+    box/.style={draw, minimum width=3.6cm, minimum height=0.8cm, tx},
+    fe/.style={box, fill=black!8},
+    lab/.style={font=\small, midway, tx},
+}
+\begin{document}
+\begin{tikzpicture}
+    \node[box] (api) at (0, 0) {Interface};
+    \node[box] (vm) at (0, -3.0) {Virtual machine};
+    \node[box] (bt) at (0, -4.5) {B-tree};
+    \node[box] (pg) at (0, -6.0) {Pager};
+    \node[box] (os) at (0, -7.5) {OS interface (VFS)};
+    \node[fe] (tok) at (6.4, 0) {Tokenizer};
+    \node[fe] (par) at (6.4, -1.5) {Parser};
+    \node[fe] (gen) at (6.4, -3.0) {Code generator};
+    \draw[ptr] (api) -- node[lab, above] {SQL text} (tok);
+    \draw[ptr] (tok) -- node[lab, right] {tokens} (par);
+    \draw[ptr] (par) -- node[lab, right] {syntax tree} (gen);
+    \draw[ptr] (gen) -- node[lab, above] {bytecode} (vm);
+    \draw[ptr] (api) -- node[lab, right] {step} (vm);
+    \draw[ptr] (vm) -- node[lab, right] {cursors, keys, records} (bt);
+    \draw[ptr] (bt) -- node[lab, right] {page numbers} (pg);
+    \draw[ptr] (pg) -- node[lab, right] {byte offsets, locks, syncs} (os);
+    \draw[ptr] (os.south) -- node[lab, right] {system calls} ++(0, -0.9)
+        node[below] {database file, journal};
+    \draw[brace] ($(tok.north east) + (0.1, 0)$) -- ($(gen.south east) + (0.1, 0)$)
+        node[midway, right=9pt, align=left] {SQL\\compiler};
+    \draw[brace, decoration={mirror}] ($(vm.north west) - (0.1, 0)$) -- ($(os.south west) - (0.1, 0)$)
+        node[midway, left=9pt] {backend};
+    \node[caption] at (3.3, -10.1) {(a) The layers and what passes between them};
+\end{tikzpicture}
+\end{document}

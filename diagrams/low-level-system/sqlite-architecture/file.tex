@@ -1,0 +1,27 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{local.tex}
+\tikzset{pgb/.style={draw, minimum width=3.4cm, minimum height=3.0cm}}
+\begin{document}
+\begin{tikzpicture}
+    \foreach \i/\x/\t in {1/0/{page 1}, 2/5.0/{page 2}, 3/9.4/{page 3}} {
+        \node[tx, font=\bfseries] at (\x, 1.85) {\t};
+    }
+    \draw (-2.0, -1.5) rectangle (2.0, 1.5);
+    \draw[fill=black!8] (-2.0, 0.8) rectangle (2.0, 1.5);
+    \node[font=\small] at (0, 1.15) {file header, 100 bytes};
+    \node[font=\small] at (0, 0.45) {\texttt{sqlite\_schema} leaf};
+    \node[draw, font=\ttfamily\small, minimum width=3.5cm] (s1) at (0, -0.2) {users, root 2};
+    \node[draw, font=\ttfamily\small, minimum width=3.5cm] (s2) at (0, -0.95) {users\_name, root 3};
+    \node[pgb] (p2) at (5.0, 0) {};
+    \node[font=\small] at (5.0, 0.95) {table leaf: \texttt{users}};
+    \node[font=\ttfamily\small, align=left] at (5.0, -0.2) {1: alice, 30\\2: bob, 25\\3: carol, 41};
+    \node[pgb] (p3) at (9.4, 0) {};
+    \node[font=\small] at (9.4, 0.95) {index leaf: \texttt{users\_name}};
+    \node[font=\ttfamily\small, align=left] at (9.4, -0.2) {(alice, 1)\\(bob, 2)\\(carol, 3)};
+    \draw[ptr] (s1.east) -- (p2.west |- s1.east);
+    \draw[ptr] (s2.south) -- ++(0, -0.75) -| (p3.south);
+    \foreach \x/\o in {-2.0/0, 3.3/4096, 7.7/8192, 11.1/12288}
+        \node[idx] at (\x, 1.85) {\o};
+    \node[caption] at (4.7, -2.8) {(g) A 12288-byte database: three pages, three trees};
+\end{tikzpicture}
+\end{document}

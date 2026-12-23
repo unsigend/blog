@@ -1,0 +1,26 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{local.tex}
+\begin{document}
+\begin{tikzpicture}
+    \node[tx, font=\bfseries, anchor=west] at (-0.2, 0.65) {program};
+    \fill[black!10] (-0.2, -2.2) rectangle (3.4, -2.7);
+    \foreach \o [count=\i from 1] in {OpenRead 0 2, Rewind 0 8, Column 0 2 1, Le 2 7 1, Column 0 1 3, ResultRow 3 1, Next 0 3, Halt}
+        \node[anchor=west, tx, font=\ttfamily\small] (p\i) at (0, 0.55-\i*0.5) {\i\ \ \o};
+    \draw (-0.2, 0.35) rectangle (3.4, -3.75);
+    \draw[ptr] (-1.2, -2.45) node[left] {pc} -- (-0.2, -2.45);
+    \draw[ptr] (3.4, -3.0) -- ++(0.45, 0) |- (3.4, -0.95);
+
+    \node[tx, font=\bfseries, anchor=west] at (5.0, 0.65) {registers};
+    \foreach \v [count=\i from 1] in {30, 28, 'alice'} {
+        \node[slot, minimum width=2cm, tx, font=\ttfamily\small] (r\i) at (6.1, 0.65-\i*0.75) {\v};
+        \node[idx, right=2pt] at (r\i.east) {r[\i]};
+    }
+    \draw[ptr] (r3.south) -- ++(0, -1.0) node[below, align=center, font=\small] {result row\\to the caller};
+
+    \node[tx, font=\bfseries, anchor=west] at (9.3, 0.65) {table b-tree, root 2};
+    \foreach \v [count=\i from 1] in {{1: alice, 30}, {2: bob, 25}, {3: carol, 41}}
+        \node[slot, minimum width=3cm, tx, font=\ttfamily\small] (w\i) at (10.8, 0.65-\i*0.75) {\v};
+    \draw[ptr] (13.3, -0.1) node[right] {cursor 0} -- (w1.east);
+    \node[caption] at (6.4, -4.8) {(c) Paused at \texttt{ResultRow} on the first matching row};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,34 @@
+\documentclass[tikz, border=8pt]{standalone}
+\input{local.tex}
+\tikzset{
+    tk/.style={draw, minimum height=0.7cm, inner xsep=6pt, tx, font=\ttfamily\small},
+    nd/.style={draw, rounded corners=2pt, minimum height=0.65cm, inner xsep=6pt, tx, font=\small},
+}
+\begin{document}
+\begin{tikzpicture}
+    \node[tx, font=\bfseries, anchor=west] at (-0.5, 0.9) {tokens};
+    \node[tk, anchor=west] (t0) at (-0.5, 0) {SELECT};
+    \foreach \t [count=\i from 1, evaluate=\i as \p using int(\i-1)] in {name, FROM, users, WHERE, age, >, 28}
+        \node[tk, right=0.15cm of t\p] (t\i) {\t};
+    \begin{scope}[yshift=-2.4cm]
+        \node[tx, font=\bfseries, anchor=west] at (-0.5, 0.6) {syntax tree};
+        \node[nd] (s) at (2.9, 0) {select};
+        \node[nd] (c) at (0.6, -1.3) {result: \texttt{name}};
+        \node[nd] (f) at (3.1, -1.3) {from: \texttt{users}};
+        \node[nd] (w) at (5.4, -1.3) {where: \texttt{>}};
+        \node[nd] (a) at (4.7, -2.6) {\texttt{age}};
+        \node[nd] (n) at (6.1, -2.6) {\texttt{28}};
+        \foreach \x in {c, f, w} \draw (s) -- (\x);
+        \draw (w) -- (a); \draw (w) -- (n);
+    \end{scope}
+    \begin{scope}[xshift=9.2cm, yshift=-2.4cm]
+        \node[tx, font=\bfseries, anchor=west] at (-0.1, 0.6) {bytecode};
+        \foreach \o [count=\i from 1] in {OpenRead, Rewind, Column, Le, Column, ResultRow, Next, Halt}
+            \node[anchor=west, tx, font=\ttfamily\small] at (0, 0.45-\i*0.42) {\i\ \ \o};
+        \draw (-0.1, 0.25) rectangle (2.7, -3.15);
+    \end{scope}
+    \draw[ptr] (2.9, -0.5) -- node[right, font=\small] {parse} (2.9, -1.6);
+    \draw[ptr] (6.9, -3.7) -- node[above, font=\small] {generate} (8.9, -3.7);
+    \node[caption] at (5.2, -6.4) {(b) One statement, three forms};
+\end{tikzpicture}
+\end{document}
