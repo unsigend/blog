@@ -2,6 +2,7 @@
 title: "Modern C++"
 description: "The C++11 to C++23 features that replace C habits in systems code: ownership, views, byte handling, error values, sum types, compile-time layout, and type-safe formatting."
 pubDate: 2026-12-21
+updatedDate: 2026-12-23
 category: software-design
 tags:
   [
@@ -23,7 +24,7 @@ coverImage: cover.png
 
 A lot of C++ is still written as C with classes: raw `new` and `delete`, a pointer and a length passed side by side, `memcpy` to reinterpret bytes, integer error codes, and `printf`. Each of these has a replacement in C++11 to C++23 that is safer and usually no slower.
 
-This post covers those replacements. It is not a tour of the language. Iterators, containers, templates, and other basics are assumed. Each section names the C habit, the modern form, and the reason to switch. The examples come from the kind of code a small storage engine needs: pages of bytes, rows, a parser, and a REPL. They are the features I plan to use in [lumesql](https://github.com/unsigend/lumesql), an embedded SQL database in C++23.
+This post covers those replacements. It is not a tour of the language. Iterators, containers, templates, and other basics are assumed. Each section names the C habit, the modern form, and the reason to switch. The examples come from the kind of code a small storage engine needs: pages of bytes, rows, a parser, and a REPL.
 
 **NOTE:** The examples are short and written for this post. All of them compile with Apple clang 21 and `-std=c++23 -Wall -Wextra -Wconversion -Wold-style-cast -Werror`.
 
@@ -309,7 +310,7 @@ consteval std::uint32_t tag(std::string_view s)
         v = (v << 8) | static_cast<unsigned char>(c);
     return v;
 }
-constexpr std::uint32_t file_magic = tag("LUME");
+constexpr std::uint32_t file_magic = tag("DEMO");
 ```
 
 `if constexpr` (C++17), used in the byte order section, completes the set. It selects a branch at compile time and discards the other. Inside a template, the discarded branch is not instantiated, so it may use operations the current type does not support.
